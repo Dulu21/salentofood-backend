@@ -1,0 +1,71 @@
+.header-container {
+    display: flex;
+    align-items: center; /* Allinea verticalmente gli elementi al centro */
+    justify-content: space-between; /* Mantiene il logo e le opzioni utente ai lati */
+    padding: 10px 20px;
+    background-color: #f8f8f8; /* Colore chiaro */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo h1 {
+    font-size: 24px;
+    margin: 0;
+    display: flex; /* Consente di allineare l'immagine con il titolo */
+    align-items: center; /* Allinea verticalmente l'immagine e il testo */
+}
+
+.logo img {
+    width: 30px; /* Aggiungi una larghezza per l'immagine se necessaria */
+    height: auto; /* Mantiene le proporzioni */
+    margin-left: 10px; /* Spazio tra il titolo e l'immagine */
+}
+
+.search-container {
+    margin: 0 20px; /* Spazio laterale */
+    width: 250px; /* Aumenta la larghezza della barra di ricerca */
+    display: flex; /* Usa flexbox per allineare l'input e il bottone */
+}
+
+.search-container input {
+    width: 100%; /* Occupare tutta la larghezza disponibile */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-button {
+    padding: 10px 15px;
+    margin-left: 5px; /* Spazio tra input e bottone */
+    color: white;
+    background-color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex; /* Rendi il bottone flessibile */
+    align-items: center; /* Allinea verticalmente il testo */
+    justify-content: center; /* Centra il testo */
+}
+
+.img_search {
+    width: 20px; /* Imposta la larghezza dell'immagine */
+    height: auto; /* Mantiene le proporzioni */
+
+}
+
+.user-options {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Aggiunge spazio tra gli elementi */
+}
+
+.user-options button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-icon {
+    font-size: 24px; /* Dimensione dell'icona del carrello */
+    cursor: pointer;
+}

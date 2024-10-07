@@ -1,0 +1,30 @@
+/* Categorie.css */
+
+.categorie-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.categorie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colonne più larghe e reattive */
+    gap: 20px; /* Spazio tra le carte */
+}
+
+.categoria-card {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px; /* Aumentato il padding per un look più spazioso */
+    transition: transform 0.2s;
+}
+
+.categoria-card:hover {
+    transform: scale(1.05); /* Mantiene l'effetto hover */
+}
+
+.categoria-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}

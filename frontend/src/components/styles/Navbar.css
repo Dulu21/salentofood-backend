@@ -1,0 +1,43 @@
+/* Navbar.css */
+
+/* Stile generale per la navbar */
+nav {
+    background-color: #f8f9fa; /* Colore di sfondo chiaro */
+    padding: 15px 20px; /* Padding per la navbar */
+    display: flex; /* Usa flexbox per allineare gli elementi */
+    justify-content: space-around; /* Spaziatura uniforme tra gli elementi */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Leggera ombra per profondità */
+}
+
+/* Stile per gli elementi della lista */
+li {
+    list-style-type: none; /* Rimuove i punti della lista */
+}
+
+/* Stile per i link */
+a {
+    text-decoration: none; /* Rimuove la sottolineatura */
+    color: #007bff; /* Colore del link */
+    font-weight: bold; /* Rende il testo in grassetto */
+    padding: 10px 15px; /* Padding attorno al testo */
+    border-radius: 5px; /* Angoli arrotondati */
+    transition: background-color 0.3s ease; /* Transizione per l'effetto hover */
+}
+
+/* Effetto hover per i link */
+a:hover {
+    background-color: #e2e6ea; /* Colore di sfondo al passaggio del mouse */
+    color: #0056b3; /* Cambia il colore del testo al passaggio del mouse */
+}
+
+/* Responsività */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* Cambia la direzione in colonna sui dispositivi più piccoli */
+        align-items: center; /* Allinea gli elementi al centro */
+    }
+    
+    a {
+        margin: 5px 0; /* Margine tra i link in verticale */
+    }
+}
