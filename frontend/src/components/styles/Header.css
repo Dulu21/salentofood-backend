@@ -69,3 +69,17 @@
     font-size: 24px; /* Dimensione dell'icona del carrello */
     cursor: pointer;
 }
+
+.logout-button {
+    background-color: #ff4d4d; /* Colore di sfondo */
+    color: black; /* Colore del testo */
+    border: none; /* Nessun bordo */
+    padding: 10px 15px; /* Spaziatura interna */
+    border-radius: 5px; /* Angoli arrotondati */
+    cursor: pointer; /* Cambia il cursore quando si passa sopra */
+    transition: background-color 0.3s; /* Effetto di transizione */
+}
+
+.logout-button:hover {
+    background-color: #ff1a1a; /* Colore di sfondo al passaggio del mouse */
+}
