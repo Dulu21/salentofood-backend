@@ -8,8 +8,9 @@ function Header({ username, onLogout }) {
     return (
         <header className="header-container">
             <div className="logo">
-                <h1>SalentoFood</h1>
                 <img />
+                <p>SalentoFood</p>
+                
             </div>
             <div className="search-container">
                 <input type="text" placeholder="Cerca prodotto" />

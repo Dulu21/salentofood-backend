@@ -4,8 +4,9 @@ import './styles/Navbar.css';
 
 function Navbar({children}) {
     return (
-        <nav>
-            <ul style={{ display: 'flex', justifyContent: 'space-around', margin: 0, padding: 0 }}>
+        <div className="navbar">
+            
+            <ul className="nav-menu">
                 <li>
                     <Link to={'/'}>Categorie</Link>
                 </li>
@@ -16,7 +17,7 @@ function Navbar({children}) {
                     <Link to={'/'}>Contatti</Link>
                 </li>
             </ul>
-        </nav>
+        </div>
     );
 }
 

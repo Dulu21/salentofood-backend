@@ -1,10 +1,8 @@
 const express = require('express');
-const bodyParser = require('body-parser');
-const mysql = require('mysql');
-const bcrypt = require('bcrypt');
 const cors = require('cors');
-const jwt = require('jsonwebtoken'); // si usa per jwt
-
+const jwt = require('jsonwebtoken');
+const dbManager = require('./modules/DbManager'); // Importa l'istanza di DbManager
+const product = require('./models/Product');
 const app = express();
 const port = 5000;
 
@@ -14,21 +12,6 @@ const JWT_SECRET = 'il_tuo_segreto';
 // Middleware
 app.use(cors()); // Abilita CORS per tutte le richieste
 app.use(express.json());
-
-// Configurazione del database MySQL
-const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: "",
-  database: 'salento_db',
-  port: 3377
-});
-
-// Connessione al database
-db.connect((err) => {
-  if (err) throw err;
-  console.log('Connected to the database!');
-});
 
 // Middleware per verificare il token
 const verifyToken = (req, res, next) => {
@@ -48,45 +31,29 @@ const verifyToken = (req, res, next) => {
 };
 
 // Endpoint protetto
-app.get('/api/protected-data', verifyToken, (req, res) => {
+app.get('/api/protected-data', verifyToken, async (req, res) => {
   const userId = req.user.id; // Prendi l'ID dell'utente dal token
 
-  // Esegui la query per recuperare i dati dell'utente
-  const query = 'SELECT nome FROM utente WHERE id = ?';
-  db.query(query, [userId], (err, results) => {
-    if (err) {
-      return res.status(500).json({ error: 'Database error' });
-    }
-
-    if (results.length === 0) {
+  try {
+    const user = await dbManager.getUserById(userId); // Usa DbManager per ottenere i dati dell'utente
+    if (!user) {
       return res.status(404).json({ error: 'User not found' });
     }
-
-    const user = results[0];
     res.json({ name: user.nome }); // Restituisci solo il nome
-  });
+  } catch (err) {
+    return res.status(500).json({ error: 'Database error' });
+  }
 });
-
 
 // Endpoint per la registrazione
 app.post('/api/register', async (req, res) => {
   const { firstName, lastName, email, password } = req.body;
 
   try {
-    // Genera un salt e cripta la password
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
-
-    // Salva i dati nel database
-    const query = 'INSERT INTO utente (nome, cognome, email, password) VALUES (?, ?, ?, ?)';
-    db.query(query, [firstName, lastName, email, hashedPassword], (err, result) => {
-      if (err) {
-        return res.status(500).json({ error: 'Database error' });
-      }
-      res.status(201).json({ message: 'User registered successfully' });
-    });
+    await dbManager.registerUser(firstName, lastName, email, password); // Usa DbManager per la registrazione
+    res.status(201).json({ message: 'User registered successfully' });
   } catch (error) {
-    res.status(500).json({ error: 'Server error' });
+    res.status(500).json({ error: 'Database error' });
   }
 });
 
@@ -95,45 +62,42 @@ app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    const query = 'SELECT * FROM utente WHERE email = ?';
-    db.query(query, [email], async (err, results) => {
-      if (err) {
-        console.error('Database error:', err);
-        return res.status(500).json({ error: 'Database error' });
-      }
+    const user = await dbManager.loginUser(email, password); // Usa DbManager per il login
+    if (!user) {
+      return res.status(400).json({ error: 'Invalid email or password' });
+    }
 
-      console.log('Login attempt for email:', email); // Log dell'email
+    // Genera il token JWT
+    const token = jwt.sign(
+      { id: user.id, email: user.email }, // Payload (informazioni)
+      JWT_SECRET, // Chiave segreta per firmare il token
+      { expiresIn: '1h' } // Durata del token
+    );
 
-      // Se non viene trovato nessun utente, restituisci un errore
-      if (results.length === 0) {
-        console.log('User not found');
-        return res.status(400).json({ error: 'Invalid email or password' });
-      }
-
-      const user = results[0];
-
-      // Verifica la password
-      const isMatch = await bcrypt.compare(password, user.password);
-      if (!isMatch) {
-        console.log('Password does not match');
-        return res.status(400).json({ error: 'Invalid email or password' });
-      }
-
-      // Genera il token JWT
-      const token = jwt.sign(
-        { id: user.id, email: user.email }, // Payload (informazioni)
-        JWT_SECRET, // Chiave segreta per firmare il token
-        { expiresIn: '1h' } // Durata del token
-      );
-
-      // Restituisci il token al frontend
-      res.json({ message: 'Login successful', token });
-    });
+    // Restituisci il token al frontend
+    res.json({ message: 'Login successful', token });
   } catch (error) {
     console.error('Error during login:', error);
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+app.get('/api/getProducts', (req, res) => {
+  const category = req.query.category; // Ottieni la categoria dalla query string
+
+  console.log('Categoria richiesta:', category); // Log della categoria
+
+  product.getProducts(category)
+    .then(products => {
+      console.log('Prodotti trovati:', products); // Log dei prodotti trovati
+      res.json(products);
+    })
+    .catch(error => {
+      console.error('Database error:', error);
+      res.status(500).json({ error: 'Database error' });
+    });
+});
+
 
 // Avvio del server
 app.listen(port, () => {

@@ -3,6 +3,7 @@ import React from 'react';
 import Home from './pages/Home'; 
 import Register from './pages/Register'; 
 import Login from './pages/Login';
+import ProductList from './pages/ProductList';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Componente per proteggere le route
@@ -18,6 +19,7 @@ function App() {
                 <Route path='/login' element={<Login />} />
                 <Route path='/register' element={<Register />} />
                 <Route path='/' element={<PrivateRoute><Home /></PrivateRoute>} /> 
+                <Route path='/products/:category' element={<PrivateRoute><ProductList /></PrivateRoute>} />
                 {/* La route Home è protetta */}
             </Routes>
         </BrowserRouter>

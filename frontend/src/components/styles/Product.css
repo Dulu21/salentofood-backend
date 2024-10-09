@@ -1,0 +1,34 @@
+/* Product.css */
+.product-container {
+    background: #E3FCEC;
+    /* Colore verde chiaro */
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-container:hover {
+    transform: scale(1.05);
+    /* Effetto ingrandimento al passaggio del mouse */
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.product-name {
+    color: #2E8B57;
+    /* Verde scuro */
+    font-size: 24px;
+}
+
+.product-price {
+    color: #FF6347;
+    /* Colore rosso aranciato */
+    font-size: 20px;
+    font-weight: bold;
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom'; // Importa Link da react-router-dom
 import "./styles/Category.css";
 
 const categories = [
@@ -12,12 +13,13 @@ function Categories() {
     return (
         <div className="categorie-container">
             <h1>Categorie</h1>
+            
             <div className="categorie-grid">
                 {categories.map(category => (
-                    <div key={category.id} className="categoria-card">
+                    <Link key={category.id} to={`/products/${category.name.toLowerCase()}`} className="categoria-card"> {/* Modifica il percorso */}
                         <img src={category.img} alt={category.name} />
                         <h3>{category.name}</h3>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </div>

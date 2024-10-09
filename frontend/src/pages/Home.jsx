@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Navbar from "../components/NavBar";
 import Categories from "../components/Categories";
 import Header from "../components/Header";
+import NewsLetter from "../components/NewsLetter";
 import { useNavigate } from 'react-router-dom';
 
 function Home() {
@@ -52,6 +53,7 @@ function Home() {
       <div>
         <Navbar />
         <Categories />
+        <NewsLetter />
       </div>
     </>
   );
