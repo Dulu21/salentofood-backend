@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useParams } from 'react-router-dom'; // Importa useParams
 import Product from "../components/Products";
 import './styles/ProductList.css';
+import Link from "../components/Link";
 
 const ProductList = () => {
     const { category } = useParams(); // Ottieni la categoria dall'URL
@@ -27,20 +28,20 @@ const ProductList = () => {
 
     return (
         <div>
-            {error && <p>{error}</p>} {/* Mostra l'errore se presente */}
+            {error && <p>{error}</p>}
             <h2>Prodotti in Categoria: {category}</h2>
             <div className="product-list">
                 {products.map(product => (
-                    <Product
-                        key={product.id}
-                        id={product.id}
-                        name={product.name} // Usa 'name' come nel database
-                        description={product.description} // Usa 'description' come nel database
-                        price={product.price} // Usa 'price' come nel database
-                        amount={product.amount} // Usa 'amount' come nel database
-                        img={product.img} // Usa 'img' come nel database
-                        category_id={product.category_id} // Usa 'category_id' come nel database
-                    />
+                    <Link to={`/product/${product.id}`} key={product.id}> {/* Aggiungi un Link per navigare */}
+                        <Product
+                            id={product.id}
+                            name={product.name}
+                            description={product.description}
+                            price={product.price}
+                            amount={product.amount}
+                            img={product.img}
+                        />
+                    </Link>
                 ))}
             </div>
         </div>

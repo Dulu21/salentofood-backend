@@ -98,6 +98,29 @@ app.get('/api/getProducts', (req, res) => {
     });
 });
 
+app.get('/api/getProductDetails', (req, res) => {
+  const id = req.query.id; // Ottieni l'ID dalla query string
+
+  if (isNaN(id) || id <= 0) {
+    // ID non valido
+    return res.status(400).json({ error: 'Invalid product ID' });
+  }
+
+  product.getProductsDetails(id)
+    .then(product => {
+      if (!product) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+      console.log("Prodotto trovato", product);
+      res.json(product);
+    })
+    .catch(error => {
+      console.error('Database error:', error);
+      res.status(500).json({ error: 'Database error' });
+    });
+});
+
+
 
 // Avvio del server
 app.listen(port, () => {

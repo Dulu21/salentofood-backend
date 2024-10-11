@@ -22,9 +22,9 @@ class Product {
 
         if (category in categoryMap) {
             query += ' WHERE categoria_id = ?'; // Aggiungi la condizione per filtrare i prodotti
-            
+
             const categoryId = categoryMap[category]; // Ottieni l'ID della categoria
-            console.log("Categoria: ",categoryId);
+            console.log("Categoria: ", categoryId);
             return new Promise((resolve, reject) => {
                 dbManager.query(query, [categoryId], (err, results) => { // Usa categoryId
                     if (err) {
@@ -47,6 +47,37 @@ class Product {
             return Promise.resolve([]); // Restituisci un array vuoto se non c'è categoria
         }
     }
+
+    static getProductsDetails(id) {
+        let query = 'SELECT * FROM prodotto WHERE id = ?';
+        return new Promise((resolve, reject) => {
+            dbManager.query(query, [id], (err, result) => {
+                if (err) {
+                    // Gestisci l'errore
+                    console.error(err);
+                    return reject(err);
+                }
+                if (result.length === 0) {
+                    // Se non ci sono risultati, rigetta la Promise
+                    return reject(new Error("Product not found"));
+                }
+                // Creazione dell'istanza del prodotto
+                const product = new Product(
+                    result[0].id,
+                    result[0].nome,        // Cambia da `name` a `nome` per corrispondere ai nomi del DB
+                    result[0].descrizione, // Cambia da `description` a `descrizione`
+                    result[0].prezzo,      // Cambia da `price` a `prezzo`
+                    result[0].quantita,    // Cambia da `amount` a `quantita`
+                    result[0].immagine_url,
+                    result[0].categoria_id  // Cambia da `category_id` a `categoria_id`
+                );
+
+                // Risolvi la Promise con il prodotto creato
+                resolve(product);
+            });
+        });
+    }
+
 }
 
 module.exports = Product;

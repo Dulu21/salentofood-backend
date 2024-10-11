@@ -1,23 +1,68 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import Link from './Link';
 import './styles/Navbar.css';
 
-function Navbar({children}) {
+function Navbar({ username, onLogout }) {
+    const navigate = useNavigate();
+    const searchIcon = "/images/icons_ricerca.png";
+
+    const handleCategoryChange = (event) => {
+        const selectedCategory = event.target.value; // Ottieni la categoria selezionata
+        if (selectedCategory) {
+            navigate(`/products/${selectedCategory}`); // Naviga alla pagina della categoria
+        }
+    };
+
     return (
-        <div className="navbar">
-            
-            <ul className="nav-menu">
-                <li>
-                    <Link to={'/'}>Categorie</Link>
-                </li>
-                <li>
-                    <Link to={'/'}>Le nostre botteghe</Link>
-                </li>
-                <li>
-                    <Link to={'/'}>Contatti</Link>
-                </li>
-            </ul>
-        </div>
+        <header className="header-navbar-container">
+            <div className="top-navbar"> {/* Sezione superiore */}
+                <div className="logo">
+                    <img alt="Logo" />
+                    <p>SalentoFood</p>
+                </div>
+                <div className="search-container">
+                    <input type="text" placeholder="Cerca prodotto" />
+                    <button className="search-button">
+                        <img className="img_search" src={searchIcon} alt="Search" />
+                    </button>
+                </div>
+                <div className="user-options">
+                    {username ? (
+                        <>
+                            <span>Benvenuto, {username}</span>
+                            <button className="logout-button" onClick={onLogout}>Logout</button>
+                        </>
+                    ) : (
+                        <>
+                            <Link to="/register">
+                                <button>Registrati</button>
+                            </Link>
+                            <Link to="/login">
+                                <button>Login</button>
+                            </Link>
+                        </>
+                    )}
+                    <div className="cart-icon">🛒</div>
+                </div>
+            </div>
+            <div className="navbar"> {/* Sezione inferiore */}
+                <ul className="nav-menu">
+                    <li><Link to="/">Home</Link></li>
+                    <li>
+                        <select onChange={handleCategoryChange} defaultValue="">
+                            <option value="" disabled>Select a category</option>
+                            <option value="salato">Salato</option>
+                            <option value="dolce">Dolce</option>
+                            <option value="bevande">Bevande</option>
+                            <option value="souvenir">Souvenir</option>
+                        </select>
+                    </li>
+                    <li><Link to="/login">Le nostre botteghe</Link></li>
+                    <li><Link to="/register">Contatti</Link></li>
+                </ul>
+            </div>
+        </header>
     );
 }
 
