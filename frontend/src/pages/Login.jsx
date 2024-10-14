@@ -1,6 +1,6 @@
 import "../components/styles/RegisterForm.css";
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom"; // Importa Link
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Login() {
   const [values, setValues] = useState({
@@ -10,18 +10,28 @@ export default function Login() {
 
   const [submitted, setSubmitted] = useState(false);
   const [valid, setValid] = useState(false);
-  const navigate = useNavigate(); // Hook per la navigazione
+  const [error, setError] = useState(""); // Stato per gestire errori
+  const navigate = useNavigate();
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
-    setValues((values) => ({
-      ...values,
+    setValues((prevValues) => ({
+      ...prevValues,
       [name]: value
     }));
+
+    // Reset valid and error states when the user types
+    if (valid || error) {
+      setValid(false);
+      setError("");
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitted(true); // Sposta il setSubmitted all'inizio per gestire il feedback
+    setError(""); // Reset dell'errore ad ogni submit
+
     if (values.email && values.password) {
       try {
         const response = await fetch('http://localhost:5000/api/login', {
@@ -34,17 +44,17 @@ export default function Login() {
 
         if (response.ok) {
           const data = await response.json();
-          localStorage.setItem('token', data.token); // Memorizza il token in localStorage
+          localStorage.setItem('token', data.token);
           setValid(true);
           navigate('/'); // Redireziona alla Home
         } else {
-          console.error('Login failed');
+          const errorMessage = await response.text(); // Ottieni il messaggio di errore dal server
+          setError(errorMessage || 'Login failed. Please check your credentials.'); // Imposta l'errore
         }
       } catch (error) {
-        console.error('Server error', error);
+        setError('Server error. Please try again later.'); // Messaggio di errore server
       }
     }
-    setSubmitted(true);
   };
 
   return (
@@ -55,38 +65,33 @@ export default function Login() {
             <h3>Login successful!</h3>
           </div>
         )}
-        {!valid && (
-          <input
-            className="form-field"
-            type="email"
-            placeholder="Email"
-            name="email"
-            value={values.email}
-            onChange={handleInputChange}
-            required
-          />
-        )}
+        {error && <div className="error-message">{error}</div>} {/* Mostra il messaggio di errore */}
 
-        {!valid && (
-          <input
-            className="form-field"
-            type="password"
-            placeholder="Password"
-            name="password"
-            value={values.password}
-            onChange={handleInputChange}
-            required
-          />
-        )}
+        <input
+          className="form-field"
+          type="email"
+          placeholder="Email"
+          name="email"
+          value={values.email}
+          onChange={handleInputChange}
+          required
+        />
 
-        {!valid && (
-          <button className="form-field" type="submit">
-            Login
-          </button>
-        )}
+        <input
+          className="form-field"
+          type="password"
+          placeholder="Password"
+          name="password"
+          value={values.password}
+          onChange={handleInputChange}
+          required
+        />
+
+        <button className="form-field" type="submit">
+          Login
+        </button>
       </form>
-      
-      {/* Bottone per andare alla pagina di registrazione */}
+
       <div className="register-link">
         <p>Non hai un account? <Link to="/register">Registrati qui</Link></p>
       </div>

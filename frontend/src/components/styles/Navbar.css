@@ -1,177 +1,110 @@
-/* Navbar.css */
+/* Navbar fissa in cima alla pagina */
 .header-navbar-container {
-    display: flex;
-    align-items: center;
-    /* Allinea verticalmente gli elementi */
-    justify-content: space-between;
-    /* Spazia gli elementi in modo uniforme */
-    padding: 10px 20px;
-    /* Spaziatura interna */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 99%;
+    z-index: 1000; /* Porta la navbar in primo piano */
     background-color: #E3FCEC;
     /* Colore di sfondo */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    /* Ombra */
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    /* Allinea verticalmente il logo */
-}
-
-.logo img {
-    width: 50px;
-    /* Imposta la larghezza dell'immagine del logo */
-    height: auto;
-    /* Mantiene le proporzioni */
-    margin-right: 10px;
-    /* Spazio a destra dell'immagine */
-}
-
-.search-container {
-    flex-grow: 1;
-    /* Permette alla barra di ricerca di espandersi */
-    display: flex;
-    /* Usa flexbox per allineare input e bottone */
-    margin: 0 20px;
-    /* Margine laterale */
-}
-
-.search-container input {
-    width: 100%;
-    /* Occupa tutta la larghezza disponibile */
-    padding: 10px;
-    /* Spaziatura interna */
-    border: 1px solid #2E8B57;
-    /* Colore del bordo */
-    border-radius: 5px;
-    /* Angoli arrotondati */
-}
-
-.search-button {
-    background-color: #2E8B57;
-    /* Colore del pulsante */
-    border: none;
-    /* Nessun bordo */
-    border-radius: 5px;
-    /* Angoli arrotondati */
-    padding: 10px;
-    /* Spaziatura interna */
-    color: white;
-    /* Colore del testo */
-    cursor: pointer;
-    /* Cambia il cursore al passaggio del mouse */
-    display: flex;
-    /* Rendi il pulsante flessibile */
-    align-items: center;
-    /* Allinea verticalmente l'immagine */
-}
-
-.img_search {
-    width: 20px;
-    /* Larghezza dell'icona di ricerca */
-}
-
-.user-options {
-    display: flex;
-    /* Usa flexbox per allineare gli elementi */
-    align-items: center;
-    /* Allinea verticalmente gli elementi */
-    gap: 10px;
-    /* Spazio tra gli elementi */
-}
-
-.user-options span {
-    font-weight: bold;
-    /* Grassetto per il nome utente */
-}
-
-.navbar {
-    margin-left: 20px;
-    /* Margine a sinistra */
-    margin-top: 10px;
-    /* Margine tra le due sezioni */
-}
-
-.nav-menu {
-    list-style: none;
-    /* Rimuovi la lista puntata */
-    display: flex;
-    /* Usa flexbox per allineare gli elementi */
-    align-items: center;
-    /* Allinea verticalmente gli elementi */
-    padding: 0;
-    /* Rimuovi padding */
-    margin: 0;
-    /* Rimuovi margine */
-}
-
-.nav-menu li {
-    margin: 0 15px;
-    /* Spazio tra gli elementi della lista */
-}
-
-.nav-menu select {
-    padding: 10px;
-    /* Spaziatura interna */
-    border-radius: 5px;
-    /* Angoli arrotondati */
-    border: 1px solid #ccc;
-    /* Colore del bordo */
-    cursor: pointer;
-    /* Cambia il cursore al passaggio del mouse */
-}
-
-.nav-menu a {
-    text-decoration: none;
-    /* Rimuovi sottolineatura */
-    color: #333;
-    /* Colore del link */
-    font-weight: bold;
-    /* Grassetto */
-    transition: color 0.3s;
-    /* Transizione per il colore */
-    list-style: none;
-    /* Rimuovi la lista puntata */
-    display: flex;
-    /* Usa flexbox per allineare gli elementi */
-    align-items: center;
-    /* Allinea verticalmente gli elementi */
-    padding: 0;
-    /* Rimuovi padding */
-    margin: 0;
-    /* Rimuovi margine */
-}
-
-.nav-menu a:hover {
-    color: #007bff;
-    /* Colore del link al passaggio del mouse */
-}
-
-.cart-icon {
-    font-size: 24px;
-    /* Dimensione dell'icona del carrello */
-    cursor: pointer;
-    /* Cambia il cursore al passaggio del mouse */
-}
-
-/* Navbar.css */
-
-.header-navbar-container {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombra */
     display: flex;
     flex-direction: column;
-    /* Dispone gli elementi in colonna */
     padding: 10px 20px;
-    /* Spaziatura interna */
-    background-color: #E3FCEC;
-    /* Colore di sfondo */
+}
+
+/* Spazio per il contenuto sotto la navbar */
+body {
+    padding-top: 120px; /* Dipende dall'altezza della navbar */
 }
 
 .top-navbar {
     display: flex;
-    /* Dispone gli elementi in riga */
     justify-content: space-between;
-    /* Spaziatura uniforme */
     align-items: center;
-    /* Allinea verticalmente */
+}
+
+/* Restante codice invariato per gli stili della navbar */
+.logo img {
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.search-container {
+    flex-grow: 1;
+    display: flex;
+    margin: 0 20px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #2E8B57;
+    border-radius: 5px;
+}
+
+.search-button {
+    background-color: #2E8B57;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.img_search {
+    width: 20px;
+}
+
+.user-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-options span {
+    font-weight: bold;
+}
+
+.navbar {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu li {
+    margin: 0 15px;
+}
+
+.nav-menu select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    font-size: 24px;
+    cursor: pointer;
 }

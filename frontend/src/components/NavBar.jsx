@@ -60,6 +60,7 @@ function Navbar({ username, onLogout }) {
                     </li>
                     <li><Link to="/login">Le nostre botteghe</Link></li>
                     <li><Link to="/register">Contatti</Link></li>
+                    <li><Link to="/dashboard">Dashboard</Link></li>
                 </ul>
             </div>
         </header>

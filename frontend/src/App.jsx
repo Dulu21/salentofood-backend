@@ -5,6 +5,10 @@ import Login from './pages/Login';
 import ProductList from './pages/ProductList';
 import NavBar from './components/NavBar';
 import ProductDetails from './pages/ProductDetails';
+import Dashboard from './pages/administration/Dashboard';
+import ManageProducts from './pages/administration/ManageProducts';
+import ManageOrders from './pages/administration/ManageOrders';
+import ManageUsers from './pages/administration/ManageUsers';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 
 const PrivateRoute = ({ children }) => {
@@ -21,9 +25,17 @@ function App() {
             <Routes>
                 <Route path='/login' element={<Login />} />
                 <Route path='/register' element={<Register />} />
-                <Route path='/' element={<PrivateRoute><Home /></PrivateRoute>} />
-                <Route path='/products/:category' element={<PrivateRoute><ProductList /></PrivateRoute>} />
+                
+                <Route path='/' element={<Home />} />
+                <Route path='/products/:category' element={<ProductList />} />
                 <Route path="/product/:productId" element={<ProductDetails />} />
+                {/* Rotte protette */}
+                <Route path='/dashboard' element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+                <Route path='/manage-products' element={<PrivateRoute><ManageProducts /></PrivateRoute>} />
+                <Route path='/manage-orders' element={<PrivateRoute><ManageOrders /></PrivateRoute>} />
+                <Route path='/manage-users' element={<PrivateRoute><ManageUsers /></PrivateRoute>} />
+                {/* Rotta pubblica */}
+                
             </Routes>
         </BrowserRouter>
     );
@@ -31,11 +43,11 @@ function App() {
 
 // Componente Main che gestisce l'autenticazione e il fetch del nome utente
 function Main({ username, setUsername }) {
-    const navigate = useNavigate(); // Usato solo in questo componente
+    const navigate = useNavigate();
 
     const handleLogout = () => {
         localStorage.removeItem("token");
-        setUsername(''); // Resetta l'username allo stato iniziale
+        setUsername('');
         navigate("/login");
     };
 
@@ -58,7 +70,7 @@ function Main({ username, setUsername }) {
 
                 if (response.ok) {
                     const result = await response.json();
-                    setUsername(result.name); // Imposta il nome utente
+                    setUsername(result.name);
                 } else {
                     handleLogout();
                 }
@@ -70,7 +82,7 @@ function Main({ username, setUsername }) {
         fetchData();
     }, [navigate, setUsername]);
 
-    return <NavBar username={username} onLogout={handleLogout} />;
+    return username ? <NavBar username={username} onLogout={handleLogout} /> : null;
 }
 
 export default App;
