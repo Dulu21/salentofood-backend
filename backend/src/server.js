@@ -82,6 +82,42 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
+//Endpoint per la get degli utenti
+
+app.get('/api/users', async (req, res) => {
+  try {
+      const users = await dbManager.showUser(); // Chiama la funzione per ottenere gli utenti
+      res.status(200).json(users); // Restituisce i dati come JSON
+  } catch (error) {
+      res.status(500).json({ message: 'Errore durante il recupero degli utenti' });
+  }
+});
+
+//Endpoint per inserimento
+
+app.post('/api/products', async (req, res) => {
+  const { productName, productDescription, productPrice, quantity } = req.body;
+  
+  try {
+      const result = await dbManager.newProduct(productName, productDescription, productPrice, quantity, category); // Chiama la funzione per inserire il prodotto
+      res.status(201).json({ message: 'Prodotto inserito con successo', result });
+  } catch (error) {
+      res.status(500).json({ message: 'Errore durante l\'inserimento del prodotto' });
+  }
+});
+
+//Endpoint per gli ordini
+
+app.get('/api/orders', async (req, res) => {
+  try {
+      const orders = await dbManager.showOrders(); // Chiama la funzione per ottenere gli utenti
+      res.status(200).json(orders); // Restituisce i dati come JSON
+  } catch (error) {
+      res.status(500).json({ message: 'Errore durante il recupero degli ordini' });
+  }
+});
+
+
 app.get('/api/getProducts', (req, res) => {
   const category = req.query.category; // Ottieni la categoria dalla query string
 

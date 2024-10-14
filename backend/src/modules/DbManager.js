@@ -8,7 +8,7 @@ class DbManager {
             user: 'root',
             password: "",
             database: 'salento_db',
-            port: 3306
+            port: 3377 
         });
 
         // Connessione al database
@@ -36,6 +36,8 @@ class DbManager {
             });
         });
     }
+    
+  
 
     async loginUser(email, password) {
         const query = 'SELECT * FROM utente WHERE email = ?';
@@ -62,6 +64,44 @@ class DbManager {
         });
     }
 
+    //inserisce un nuovo prodotto tramite backend
+    async newProduct(productName, productDescription, productPrice, quantity, category) {
+    
+        const query = 'INSERT INTO prodotto (nome, descrizione, prezzo, quantita, categoria) VALUES (?, ?, ?, ?)';
+        return new Promise((resolve, reject) => {
+            this.db.query(query, [productName, productDescription, productPrice, quantity, category], (err, result) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(result);
+            });
+        });
+    }
+    
+    //mostra gli utenti registrati in gestione utenti
+    async showUser() {
+        const query = 'SELECT * FROM `utente`';
+        return new Promise((resolve, reject) => {
+            this.db.query(query, (err, result) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(result);
+            });
+        });
+    }
+
+    async showOrders() {
+        const query = 'SELECT * FROM `ordini`';
+        return new Promise((resolve, reject) => {
+            this.db.query(query, (err, result) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(result);
+            });
+        });
+    }
 }
 
 module.exports = new DbManager(); // Esporta un'istanza di DbManager
