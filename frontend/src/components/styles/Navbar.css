@@ -1,110 +1,165 @@
-/* Navbar fissa in cima alla pagina */
+/* Contenitore della barra di navigazione */
 .header-navbar-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 99%;
-    z-index: 1000; /* Porta la navbar in primo piano */
-    background-color: #E3FCEC;
-    /* Colore di sfondo */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombra */
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    background-color: #eef5dc; /* Beige */
     padding: 10px 20px;
-}
-
-/* Spazio per il contenuto sotto la navbar */
-body {
-    padding-top: 120px; /* Dipende dall'altezza della navbar */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .top-navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between; /* Spaziatura uniforme tra logo, barra e opzioni utente */
+    padding: 10px 0;
 }
 
-/* Restante codice invariato per gli stili della navbar */
-.logo img {
-    width: 50px;
-    height: auto;
-    margin-right: 10px;
+.logo p {
+    font-size: 28px; /* Logo più grande */
+    font-weight: bold;
+    margin: 0;
+    color: #8A9A5B; /* Verde muschio */
 }
 
 .search-container {
-    flex-grow: 1;
     display: flex;
-    margin: 0 20px;
+    align-items: center;
+    max-width: 500px; /* Larghezza massima della barra di ricerca */
+    width: 100%;
+    margin: 0 auto; /* Centra la barra di ricerca */
+    border-radius: 25px;
+    background-color: #E3E6D8; /* Colore chiaro con sfumature di verde muschio */
+    padding: 5px 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.search-container input {
-    width: 100%;
+.search-container input[type="text"] {
+    border: none;
+    outline: none;
     padding: 10px;
-    border: 1px solid #2E8B57;
-    border-radius: 5px;
+    font-size: 16px;
+    border-radius: 25px;
+    width: 100%;
+    background-color: transparent;
 }
 
 .search-button {
-    background-color: #2E8B57;
+    background-color: transparent;
     border: none;
-    border-radius: 5px;
-    padding: 10px;
-    color: white;
     cursor: pointer;
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: 0;
 }
 
 .img_search {
     width: 20px;
+    height: 20px;
+    margin-left: 10px;
 }
 
 .user-options {
     display: flex;
     align-items: center;
-    gap: 10px;
 }
 
 .user-options span {
-    font-weight: bold;
-}
-
-.navbar {
-    margin-left: 20px;
-    margin-top: 10px;
-}
-
-.nav-menu {
-    list-style: none;
+    font-size: 18px; /* Testo di benvenuto più grande */
+    color: #8A9A5B; /* Verde muschio */
+    margin-right: 15px;
     display: flex;
     align-items: center;
-    padding: 0;
-    margin: 0;
 }
 
-.nav-menu li {
-    margin: 0 15px;
-}
-
-.nav-menu select {
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+.logout-button {
+    padding: 8px 16px;
+    font-size: 16px;
+    background-color: #3D9970; /* Verde oliva */
+    color: white;
+    border: none;
+    border-radius: 20px; /* Arrotondato */
     cursor: pointer;
+    margin-right: 15px;
 }
 
-.nav-menu a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-    transition: color 0.3s;
-}
-
-.nav-menu a:hover {
-    color: #007bff;
+.logout-button:hover {
+    background-color: #2E7D32; /* Verde più scuro */
 }
 
 .cart-icon {
     font-size: 24px;
     cursor: pointer;
+    color: #8A9A5B; /* Verde muschio per uniformità */
+}
+
+/* Navbar inferiore */
+.navbar {
+    padding: 15px 0;
+    background-color: #F5F5DC; /* Beige */
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu li {
+    font-size: 18px;
+    display: flex;
+    align-items: center; /* Allinea gli elementi centrati */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #3D9970; /* Verde oliva */
+}
+
+.nav-menu select {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #F0F5E1; /* Tocco di verde chiaro */
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.nav-menu select:focus {
+    outline: none;
+}
+
+/* Spaziatura tra la parte superiore e inferiore */
+.navbar {
+    margin-top: 20px;
+}
+
+/* Stile del placeholder nella ricerca */
+.search-container input[type="text"]::placeholder {
+    color: #8A9A5B; /* Verde muschio */
+    font-size: 16px;
+}
+
+.search-container input[type="text"]:focus {
+    border: none;
+    outline: none;
+}
+
+/* Gradienti verdi per i bottoni */
+.logout-button {
+    background: linear-gradient(135deg, #43a047, #1b5e20); /* Gradiente verde oliva e scuro */
+    transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20); /* Effetto hover */
+}
+
+/* Per ulteriori dettagli del footer o altre sezioni puoi utilizzare colori di sfumature di verde */
+footer {
+    background-color: #3D9970; /* Verde oliva */
+    padding: 20px;
+    color: white;
+    text-align: center;
 }

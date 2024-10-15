@@ -18,7 +18,6 @@ function Navbar({ username, onLogout }) {
         <header className="header-navbar-container">
             <div className="top-navbar"> {/* Sezione superiore */}
                 <div className="logo">
-                    <img alt="Logo" />
                     <p>SalentoFood</p>
                 </div>
                 <div className="search-container">
