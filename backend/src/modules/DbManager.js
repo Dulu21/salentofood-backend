@@ -37,7 +37,6 @@ class DbManager {
         });
     }
     
-  
 
     async loginUser(email, password) {
         const query = 'SELECT * FROM utente WHERE email = ?';

@@ -3,6 +3,7 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const dbManager = require('./modules/DbManager'); // Importa l'istanza di DbManager
 const product = require('./models/Product');
+const cartRoutes = require('./routes/CartRouters');
 const app = express();
 const port = 5000;
 
@@ -86,10 +87,10 @@ app.post('/api/login', async (req, res) => {
 
 app.get('/api/users', async (req, res) => {
   try {
-      const users = await dbManager.showUser(); // Chiama la funzione per ottenere gli utenti
-      res.status(200).json(users); // Restituisce i dati come JSON
+    const users = await dbManager.showUser(); // Chiama la funzione per ottenere gli utenti
+    res.status(200).json(users); // Restituisce i dati come JSON
   } catch (error) {
-      res.status(500).json({ message: 'Errore durante il recupero degli utenti' });
+    res.status(500).json({ message: 'Errore durante il recupero degli utenti' });
   }
 });
 
@@ -97,12 +98,12 @@ app.get('/api/users', async (req, res) => {
 
 app.post('/api/products', async (req, res) => {
   const { productName, productDescription, productPrice, quantity } = req.body;
-  
+
   try {
-      const result = await dbManager.newProduct(productName, productDescription, productPrice, quantity, category); // Chiama la funzione per inserire il prodotto
-      res.status(201).json({ message: 'Prodotto inserito con successo', result });
+    const result = await dbManager.newProduct(productName, productDescription, productPrice, quantity, category); // Chiama la funzione per inserire il prodotto
+    res.status(201).json({ message: 'Prodotto inserito con successo', result });
   } catch (error) {
-      res.status(500).json({ message: 'Errore durante l\'inserimento del prodotto' });
+    res.status(500).json({ message: 'Errore durante l\'inserimento del prodotto' });
   }
 });
 
@@ -110,10 +111,10 @@ app.post('/api/products', async (req, res) => {
 
 app.get('/api/orders', async (req, res) => {
   try {
-      const orders = await dbManager.showOrders(); // Chiama la funzione per ottenere gli utenti
-      res.status(200).json(orders); // Restituisce i dati come JSON
+    const orders = await dbManager.showOrders(); // Chiama la funzione per ottenere gli utenti
+    res.status(200).json(orders); // Restituisce i dati come JSON
   } catch (error) {
-      res.status(500).json({ message: 'Errore durante il recupero degli ordini' });
+    res.status(500).json({ message: 'Errore durante il recupero degli ordini' });
   }
 });
 
@@ -156,7 +157,7 @@ app.get('/api/getProductDetails', (req, res) => {
     });
 });
 
-
+app.use('/api', cartRoutes);
 
 // Avvio del server
 app.listen(port, () => {

@@ -3,11 +3,11 @@ import axios from "axios";
 import { useParams } from "react-router-dom"; // Ottieni l'ID del prodotto dall'URL
 import './styles/ProductDetails.css'; // Crea uno stile per questa pagina
 
-
 const ProductDetails = () => {
-    const { productId } = useParams(); //ottengo l'ID dall'URL
+    const { productId } = useParams(); // Ottieni l'ID dall'URL
     const [product, setProduct] = useState(null);
     const [error, setError] = useState(null);
+    const [quantity, setQuantity] = useState(1); // Stato per la quantità selezionata
 
     useEffect(() => {
         axios.get(`http://localhost:5000/api/getProductDetails?id=${productId}`) // Passa l'ID come query string
@@ -19,49 +19,59 @@ const ProductDetails = () => {
                 setError('Error fetching product details.');
             });
     }, [productId]);
-    
-    
-    const addToCart = () => {/*
-        axios.post('http://localhost:5000/api/addToCart', {
+
+    const addToCart = () => {
+        axios.post('http://localhost:5000/api/cart', {
             userId: 1, // ID dell'utente (puoi gestirlo tramite autenticazione)
-            productId: product.id
+            productID: product.id, // Usa productID come nella tua API
+            quantity: quantity // Includi la quantità
         })
         .then(res => {
             console.log(res.data.message);
-            // Mostra un messaggio di successo
+            alert("Prodotto aggiunto al carrello");
         })
         .catch(err => {
             console.error('Error adding product to cart:', err);
-        });*/
-        alert("Prodotto aggiunto al carello");
+        });
     };
 
-    
     if (!product) {
-        return <p>Caricamento del prodotto</p>;
+        return <p>Caricamento del prodotto...</p>;
     }
+
     return (
         <div className="product-details">
             {error && <p>{error}</p>}
             <h1>{product.name}</h1>
             <div className="product-image">
-            <img src={product.img} alt={product.name} />
+                <img src={product.img} alt={product.name} />
             </div>
             <div className="product-info">
-            <p>{product.description}</p>
-            <p>Prezzo: €{product.price.toFixed(2)}</p>
+                <p>{product.description}</p>
+                <p>Prezzo: €{product.price.toFixed(2)}</p>
 
-            {/* Mostra "Non disponibile" se la quantità è 0 */}
-            {product.amount > 0 ? (
-                <button onClick={addToCart} className="add-to-cart-button">
-                    Aggiungi al carrello
-                </button>
-            ) : (
-                <p className="unavailable">Non disponibile</p>
-            )}
-        </div>
-        </div>
+                {/* Selezione della quantità */}
+                <label htmlFor="quantity">Quantità:</label>
+                <select 
+                    id="quantity" 
+                    value={quantity} 
+                    onChange={(e) => setQuantity(Number(e.target.value))} // Aggiorna lo stato della quantità
+                >
+                    {[...Array(15).keys()].map(i => (
+                        <option key={i + 1} value={i + 1}>{i + 1}</option> // Opzioni da 1 a 15
+                    ))}
+                </select>
 
+                {/* Mostra "Non disponibile" se la quantità è 0 */}
+                {product.amount > 0 ? (
+                    <button onClick={addToCart} className="add-to-cart-button">
+                        Aggiungi al carrello
+                    </button>
+                ) : (
+                    <p className="unavailable">Non disponibile</p>
+                )}
+            </div>
+        </div>
     );
 };
 

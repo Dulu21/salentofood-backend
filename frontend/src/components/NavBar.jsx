@@ -1,6 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import Link from './Link';
+import { useNavigate, Link } from 'react-router-dom'; // Import Link here
 import './styles/Navbar.css';
 
 function Navbar({ username, onLogout }) {
@@ -42,7 +41,8 @@ function Navbar({ username, onLogout }) {
                             </Link>
                         </>
                     )}
-                    <div className="cart-icon">🛒</div>
+                    {/* Wrap the cart icon in a Link component */}
+                    <Link to="/cart" className="cart-icon">🛒</Link>
                 </div>
             </div>
             <div className="navbar"> {/* Sezione inferiore */}
