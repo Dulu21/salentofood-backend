@@ -1,5 +1,4 @@
 import React from "react";
-import NavBar from "../components/NavBar";
 import Categories from "../components/Categories";
 import NewsLetter from "../components/NewsLetter";
 import './styles/Home.css'

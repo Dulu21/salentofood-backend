@@ -1,5 +1,5 @@
-import "../components/styles/RegisterForm.css";
-import React, { useState } from "react";
+import "./styles/RegisterForm.css";
+import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom"; // Importa Link
 
 export default function Register() {
@@ -7,8 +7,23 @@ export default function Register() {
     firstName: "",
     lastName: "",
     email: "",
-    password: ""
+    password: "",
+    telefono: ""
   });
+
+  useEffect(() => {
+    // Reset form on mount
+    setValues({
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+      telefono: ""
+    });
+    setSubmitted(false);
+    setValid(false);
+    setErrorMessage('');
+  }, []);
 
   const handleInputChange = (event) => {
     event.preventDefault();
@@ -25,7 +40,7 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (values.firstName && values.lastName && values.email && values.password) {
+    if (values.firstName && values.lastName && values.email && values.password && values.telefono) {
       try {
         const response = await fetch('http://localhost:5000/api/register', {
           method: 'POST',
@@ -91,6 +106,14 @@ export default function Register() {
               placeholder="Password"
               name="password"
               value={values.password}
+              onChange={handleInputChange}
+            />
+            <input
+              className="form-field"
+              type="tel"
+              placeholder="Telefono" 
+              name="telefono" 
+              value={values.telefono} 
               onChange={handleInputChange}
             />
             <button className="form-field" type="submit">

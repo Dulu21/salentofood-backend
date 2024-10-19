@@ -1,4 +1,4 @@
-import "../components/styles/RegisterForm.css";
+import "./styles/RegisterForm.css";
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -93,7 +93,7 @@ export default function Login() {
       </form>
 
       <div className="register-link">
-        <p>Non hai un account? <Link to="/register">Registrati qui</Link></p>
+        <p>Non hai un account? <Link to="/register" onClick={() => console.log('Navigating to register')}>Registrati qui</Link></p>
       </div>
     </div>
   );

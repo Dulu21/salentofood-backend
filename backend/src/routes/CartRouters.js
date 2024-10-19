@@ -1,3 +1,4 @@
+/*Rotte per il carello*/
 const express = require('express');
 const router = express.Router();
 const Cart = require('../models/Cart');
@@ -15,7 +16,6 @@ router.get('/cart', async (req, res) => {
         res.status(500).json({ message: 'Errore nel recupero del carrello' });
     }
 });
-
 
 router.post('/cart', (req, res) => {
     const { userId, productID, quantity } = req.body;

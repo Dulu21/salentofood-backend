@@ -1,6 +1,7 @@
 const dbManager = require('../modules/DbManager');
 
 class Product {
+    
     constructor(id, name, description, price, amount, img, category_id) {
         this.id = id;
         this.name = name;
@@ -11,7 +12,7 @@ class Product {
         this.category_id = category_id;
     }
 
-    static getProducts(category) {
+    getProducts(category) {
         let query = 'SELECT * FROM prodotto'; // Query di base
         const categoryMap = {
             salato: 1,
@@ -43,17 +44,16 @@ class Product {
                 });
             });
         } else {
-            // Se la categoria non è valida, restituisci un array vuoto o un errore
+
             return Promise.resolve([]); // Restituisci un array vuoto se non c'è categoria
         }
     }
 
-    static getProductsDetails(id) {
+    getProductsDetails(id) {
         let query = 'SELECT * FROM prodotto WHERE id = ?';
         return new Promise((resolve, reject) => {
             dbManager.query(query, [id], (err, result) => {
                 if (err) {
-                    // Gestisci l'errore
                     console.error(err);
                     return reject(err);
                 }
@@ -64,16 +64,29 @@ class Product {
                 // Creazione dell'istanza del prodotto
                 const product = new Product(
                     result[0].id,
-                    result[0].nome,        // Cambia da `name` a `nome` per corrispondere ai nomi del DB
-                    result[0].descrizione, // Cambia da `description` a `descrizione`
-                    result[0].prezzo,      // Cambia da `price` a `prezzo`
-                    result[0].quantita,    // Cambia da `amount` a `quantita`
+                    result[0].nome,
+                    result[0].descrizione,
+                    result[0].prezzo,
+                    result[0].quantita,
                     result[0].immagine_url,
-                    result[0].categoria_id  // Cambia da `category_id` a `categoria_id`
+                    result[0].categoria_id
                 );
 
                 // Risolvi la Promise con il prodotto creato
                 resolve(product);
+            });
+        });
+    }
+
+    //inserisce un nuovo prodotto tramite backend
+    insertProduct(productName, productDescription, productPrice, quantity, category) {
+        const query = 'INSERT INTO prodotto (nome, descrizione, prezzo, quantita, categoria) VALUES (?, ?, ?, ?, ?)';
+        return new Promise((resolve, reject) => {
+            dbManager.query(query, [productName, productDescription, productPrice, quantity, category], (err, result) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(result);
             });
         });
     }

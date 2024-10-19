@@ -9,7 +9,7 @@ import Dashboard from './pages/administration/Dashboard';
 import ManageProducts from './pages/administration/ManageProducts';
 import ManageOrders from './pages/administration/ManageOrders';
 import ManageUsers from './pages/administration/ManageUsers';
-import Cart from './pages/Cart'
+import Cart from './pages/Cart';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 
 const PrivateRoute = ({ children }) => {
@@ -26,17 +26,14 @@ function App() {
             <Routes>
                 <Route path='/login' element={<Login />} />
                 <Route path='/register' element={<Register />} />
-                <Route path="/cart" element={<Cart />} />
+                <Route path='/cart' element={<PrivateRoute><Cart /></PrivateRoute>} />
                 <Route path='/' element={<Home />} />
                 <Route path='/products/:category' element={<ProductList />} />
-                <Route path="/product/:productId" element={<ProductDetails />} />
-                {/* Rotte protette */}
+                <Route path='/product/:productId' element={<ProductDetails />} />
                 <Route path='/dashboard' element={<PrivateRoute><Dashboard /></PrivateRoute>} />
                 <Route path='/manage-products' element={<PrivateRoute><ManageProducts /></PrivateRoute>} />
                 <Route path='/manage-orders' element={<PrivateRoute><ManageOrders /></PrivateRoute>} />
                 <Route path='/manage-users' element={<PrivateRoute><ManageUsers /></PrivateRoute>} />
-                {/* Rotta pubblica */}
-                
             </Routes>
         </BrowserRouter>
     );
@@ -57,8 +54,7 @@ function Main({ username, setUsername }) {
             const token = localStorage.getItem("token");
             if (!token) {
                 setUsername('');
-                navigate("/login");
-                return;
+                return; // Non navigare a login se non c'è token
             }
 
             try {
@@ -83,7 +79,11 @@ function Main({ username, setUsername }) {
         fetchData();
     }, [navigate, setUsername]);
 
-    return username ? <NavBar username={username} onLogout={handleLogout} /> : null;
+    return (
+        <>
+            <NavBar username={username} onLogout={handleLogout} />
+        </>
+    );
 }
 
 export default App;
