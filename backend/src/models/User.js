@@ -62,10 +62,12 @@ class User {
                 if (err) {
                     return reject(err);
                 }
+                console.log('Utenti restituiti:', result); // Aggiungi questo log
                 resolve(result);
             });
         });
     }
+    
 }
 
 module.exports = User;

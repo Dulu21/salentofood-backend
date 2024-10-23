@@ -9,7 +9,7 @@ class DbManager {
             user: 'root',
             password: "",
             database: 'salento_db',
-            port: 3306
+            port: 3377
         });
 
         // Connect to database

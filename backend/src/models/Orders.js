@@ -11,7 +11,8 @@ class Orders {
         this.date = date;
     }
 
-    async getOrders() {
+
+    getOrders() {
         const query = 'SELECT * FROM ordini';
         return new Promise((resolve, reject) => {
             dbManager.query(query, (err, result) => {

@@ -80,13 +80,25 @@ class Product {
 
     //inserisce un nuovo prodotto tramite backend
     insertProduct(productName, productDescription, productPrice, quantity, category) {
-        const query = 'INSERT INTO prodotto (nome, descrizione, prezzo, quantita, categoria) VALUES (?, ?, ?, ?, ?)';
+        const query = 'INSERT INTO prodotto (nome, descrizione, prezzo, quantita, categoria_id) VALUES (?, ?, ?, ?, ?)';
         return new Promise((resolve, reject) => {
             dbManager.query(query, [productName, productDescription, productPrice, quantity, category], (err, result) => {
                 if (err) {
                     return reject(err);
                 }
                 resolve(result);
+            });
+        });
+    }
+
+    getCategories() {
+        return new Promise((resolve, reject) => {
+            const query = 'SELECT * FROM categorie';
+            dbManager.query(query, (err, results) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(results);
             });
         });
     }

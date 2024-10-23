@@ -32,6 +32,20 @@ router.get('/getProducts', (req, res) => {
         });
 });
 
+//rotta per visualizzare le categorie
+router.get('/categories', async (req, res) => {
+    try {
+        const product = new Product();
+        const categories = await product.getCategories();
+        console.log('Categorie:', categories); // Verifica cosa viene restituito
+        res.json(categories);
+    } catch (error) {
+        console.error('Errore durante il recupero delle categorie:', error);
+        res.status(500).json({ error: 'Errore durante il recupero delle categorie' });
+    }
+});
+
+
 
 /*Visualizzazione di un singolo prodotto*/
 router.get('/getProductDetails', (req, res) => {

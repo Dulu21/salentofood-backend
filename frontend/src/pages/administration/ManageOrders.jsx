@@ -25,9 +25,9 @@ export default function ManageOrders() {
   };
 
   useEffect(() => {
-    fetchOrders();
+    fetchOrders(); 
   }, []);
-
+  
   return (
     <div>
       <h2>Orders List</h2>
@@ -43,18 +43,24 @@ export default function ManageOrders() {
           </tr>
         </thead>
         <tbody>
-          {orders.map(order => (
-            <tr key={order.id}>
-              <td>{order.id}</td>
-              <td>{order.utente_id}</td>
-              <td>{order.indirizzo_id}</td>
-              <td>{order.totale}</td>
-              <td>{order.stato}</td>
-              <td>{order.data_ordine}</td>
+          {orders.length > 0 ? (
+            orders.map(order => (
+              <tr key={order.id}>
+                <td>{order.id}</td>
+                <td>{order.utente_id}</td>
+                <td>{order.indirizzo_id}</td>
+                <td>{order.totale}</td>
+                <td>{order.stato}</td>
+                <td>{order.data_ordine}</td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="6">No orders available</td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
     </div>
   );
-}
+}  
