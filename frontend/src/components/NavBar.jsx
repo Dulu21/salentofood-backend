@@ -12,7 +12,7 @@ function Navbar({ username, onLogout }) {
             navigate(`/products/${selectedCategory}`); // Naviga alla pagina della categoria
         }
     };
-
+    
     return (
         <header className="header-navbar-container">
             <div className="top-navbar"> {/* Sezione superiore */}
