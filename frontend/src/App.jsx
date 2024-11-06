@@ -19,10 +19,11 @@ const PrivateRoute = ({ children }) => {
 
 function App() {
     const [username, setUsername] = useState('');
+    const [venditore, setVenditore] = useState(0); // Stato per venditore
 
     return (
         <BrowserRouter>
-            <Main username={username} setUsername={setUsername} />
+            <Main username={username} setUsername={setUsername} venditore={venditore} setVenditore={setVenditore} />
             <Routes>
                 <Route path='/login' element={<Login />} />
                 <Route path='/register' element={<Register />} />
@@ -39,8 +40,8 @@ function App() {
     );
 }
 
-// Componente Main che gestisce l'autenticazione e il fetch del nome utente
-function Main({ username, setUsername }) {
+// Componente Main
+function Main({ username, setUsername, venditore, setVenditore }) {
     const navigate = useNavigate();
 
     const handleLogout = () => {
@@ -67,8 +68,11 @@ function Main({ username, setUsername }) {
 
                 if (response.ok) {
                     const result = await response.json();
+                    console.log("Risultato API:", result); // Stampa la risposta
                     setUsername(result.name);
-                } else {
+                    setVenditore(result.venditore); // Imposta il valore di venditore qui
+                }
+                 else {
                     handleLogout();
                 }
             } catch (error) {
@@ -77,11 +81,11 @@ function Main({ username, setUsername }) {
         };
 
         fetchData();
-    }, [navigate, setUsername]);
+    }, [navigate, setUsername, setVenditore]); // Assicurati di includere setVenditore qui
 
     return (
         <>
-            <NavBar username={username} onLogout={handleLogout} />
+            <NavBar username={username} onLogout={handleLogout} venditore={venditore} /> {/* Passa venditore qui */}
         </>
     );
 }

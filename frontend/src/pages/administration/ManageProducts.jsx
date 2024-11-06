@@ -64,6 +64,15 @@ function NewProductForm() {
                 ))}
             </select>
 
+            
+            {/* Dropdown per le categorie */}
+            <select name="category" value={formValues.category} onChange={handleInputChange} required>
+                <option value="">Seleziona una categoria</option>
+                {categories.map((category) => (
+                    <option key={category.id} value={category.id}>{category.nome}</option>
+                ))}
+            </select>
+
             <button type="submit">Inserisci Prodotto</button>
         </form>
     );

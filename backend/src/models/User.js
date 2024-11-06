@@ -44,12 +44,12 @@ class User {
     }
 
     getUserById(userId) {
-        const query = 'SELECT nome FROM utente WHERE id = ?';
+        const query = 'SELECT id, nome, cognome, email, venditore FROM utente WHERE id = ?'; // Aggiungi venditore
         return new Promise((resolve, reject) => {
             dbManager.query(query, [userId], (err, results) => {
                 if (err) return reject(err);
                 if (results.length === 0) return resolve(null);
-                resolve(results[0]);
+                resolve(results[0]); // Restituisce l'oggetto utente incluso il campo venditore
             });
         });
     }
@@ -67,6 +67,34 @@ class User {
             });
         });
     }
+
+
+    deleteUser(userId) {
+        const query = 'DELETE FROM utente WHERE id = ?';
+        return new Promise((resolve, reject) => {
+            dbManager.query(query, [userId], (err, result) => {
+                if (err) return reject(err);
+                resolve(result);
+            });
+        });
+    }
+    
+    updateUser(userId, nome, cognome, email) {
+        const query = 'UPDATE utente SET nome = ?, cognome = ?, email = ? WHERE id = ?';
+        return new Promise((resolve, reject) => {
+            dbManager.query(query, [nome, cognome, email, userId], (err, result) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(result);
+            });
+        });
+    }
+
+
+    
+    
+    
     
 }
 
