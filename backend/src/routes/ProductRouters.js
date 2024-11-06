@@ -4,10 +4,10 @@ const Product = require('../models/Product');
 
 // Rotta per inserimento di un prodotto
 router.post('/products', async (req, res) => {
-    const { productName, productDescription, productPrice, quantity, category } = req.body;
+    const { productName, productDescription, productPrice, quantity, category, imageId } = req.body;
     const product = new Product();
-    // Chiamata al metodo insertProduct
-    product.insertProduct(productName, productDescription, productPrice, quantity, category)
+    // Chiamata al metodo insertProduct con l'imageId
+    product.insertProduct(productName, productDescription, productPrice, quantity, category, imageId)
         .then((result) => {
             res.status(201).json({ message: 'Prodotto inserito con successo', result });
         })
@@ -16,6 +16,7 @@ router.post('/products', async (req, res) => {
             res.status(500).json({ message: 'Errore nell\'inserimento dei prodotti nel backend' });
         });
 });
+
 
 router.get('/getProducts', (req, res) => {
     const category = req.query.category; // Ottieni la categoria dalla query string

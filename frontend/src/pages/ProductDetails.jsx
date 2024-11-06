@@ -39,12 +39,14 @@ const ProductDetails = () => {
         return <p>Caricamento del prodotto...</p>;
     }
 
+    const imageUrl = `https://res.cloudinary.com/dkzsiptl4/image/upload/${product.img}`; // URL dell'immagine da Cloudinary
+
     return (
         <div className="product-details">
             {error && <p>{error}</p>}
             <h1>{product.name}</h1>
             <div className="product-image">
-                <img src={product.img} alt={product.name} />
+                <img src={imageUrl} alt={product.name} /> {/* Mostra l'immagine */}
             </div>
             <div className="product-info">
                 <p>{product.description}</p>

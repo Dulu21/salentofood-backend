@@ -6,6 +6,7 @@ const cartRouter = require('./routes/CartRouters');
 const loginRouter = require('./routes/LoginRouters');
 const userRouter = require('./routes/UserRouters');
 const orderRouter = require('./routes/OrdersRouters');
+const imageRouter = require('./routes/ImageRouters');
 
 // Middleware
 app.use(cors()); // Abilita CORS per tutte le richieste
@@ -26,6 +27,9 @@ app.use('/api', cartRouter);
 
 /*Endpoint ordini*/
 app.use('/api', orderRouter);
+
+/*Endpoint immagini*/
+app.use('/api', imageRouter);
 
 // Avvio del server
 app.listen(port, () => {
