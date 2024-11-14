@@ -38,11 +38,11 @@ function Cart() {
         }
     };
 
-    const updateQuantity = async (productId, newQuantity) => {
+    const updateQuantity = async (cartId, productId, newQuantity) => {
         console.log(`Aggiornamento della quantità per prodotto ${productId} a ${newQuantity}`);
         try {
             const response = await axios.put('http://localhost:5000/api/cart', {
-                userId,
+                cartId,
                 productId,
                 quantity: newQuantity // Assicurati di passare il valore corretto
             });
@@ -75,7 +75,7 @@ function Cart() {
                     </thead>
                     <tbody>
                         {cartItems.map(item => (
-                            <tr key={item.prodotto_id}>
+                            <tr key={item.productId}>
                                 <td>{item.nome_prodotto}</td>
                                 <td>€{item.prezzo.toFixed(2)}</td>
                                 <td>
@@ -84,7 +84,7 @@ function Cart() {
                                         min="1"
                                         max="15"
                                         value={item.quantita}
-                                        onChange={(e) => updateQuantity(item.prodotto_id, Number(e.target.value))}
+                                        onChange={(e) => updateQuantity(item.carrello_id, item.prodotto_id, Number(e.target.value))}
                                     />
                                 </td>
                                 <td>€{(item.prezzo * item.quantita).toFixed(2)}</td>

@@ -49,13 +49,13 @@ router.delete('/cart', (req, res) => {
 
 router.put('/cart', (req, res) => {
     const cart = new Cart();
-    const { userId, productId, quantity } = req.body;
-    if (!userId || !productId || quantity === undefined) {
+    const { cartId, productId, quantity } = req.body;
+    if (!cartId || !productId || quantity === undefined) {
         return res.status(400).json({ message: 'userId, productID e quantity sono obbligatori' });
     }
-    console.log('userId:', userId, 'productId:', productId, 'quantity:', quantity);
+    console.log('CartId:', cartId, 'productId:', productId, 'quantity:', quantity);
 
-    cart.updateQuantity(userId, productId, quantity)
+    cart.updateQuantity(cartId, productId, quantity)
         .then(() => {
             res.status(200).json({ message: 'Carello aggiornato' });
         })
