@@ -1,13 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom'; 
 import './styles/Navbar.css';
 
-function Navbar({ username, onLogout, venditore = 0 }) { // Default venditore to 0 if not passed as a prop
+function Navbar({ username, onLogout, venditore = 0 }) {
     const navigate = useNavigate();
     const searchIcon = "/images/icons_ricerca.png";
-
-    // Stampa il valore di venditore nella console
-    console.log("Valore di venditore:", venditore);
+    const [isOpen, setIsOpen] = useState(false);
 
     const handleCategoryChange = (event) => {
         const selectedCategory = event.target.value; 
@@ -15,24 +13,22 @@ function Navbar({ username, onLogout, venditore = 0 }) { // Default venditore to
             navigate(`/products/${selectedCategory}`); 
         }
     };
-    
+
     return (
         <header className="header-navbar-container">
-            <div className="top-navbar">
-                <div className="logo">
-                    <p>SalentoFood</p>
-                </div>
+            <div className="Navbar">
+                <span className="nav-logo">SalentoFood</span>
                 <div className="search-container">
                     <input type="text" placeholder="Cerca prodotto" />
                     <button className="search-button">
-                        <img className="img_search" src={searchIcon} alt="Search" />
+                        <img src={searchIcon} alt="Search" />
                     </button>
                 </div>
-                <div className="user-options">
+                <div>
                     {username ? (
                         <>
-                            <span>Benvenuto, {username}</span>
-                            <button className="logout-button" onClick={onLogout}>Logout</button>
+                            <span className='hello'>Benvenuto, {username}</span>
+                            <button className="logout-button" onClick={onLogout} >Logout</button>
                         </>
                     ) : (
                         <>
@@ -46,23 +42,30 @@ function Navbar({ username, onLogout, venditore = 0 }) { // Default venditore to
                     )}
                     <Link to="/cart" className="cart-icon">🛒</Link>
                 </div>
+                <div
+                    className={`nav-toggle ${isOpen ? "open" : ""}`}
+                    onClick={() => setIsOpen(!isOpen)}
+                >
+                    <div className="bar"></div>
+                </div>
             </div>
-            <div className="navbar">
-                <ul className="nav-menu">
-                    <li><Link to="/">Home</Link></li>
-                    <li>
-                        <select onChange={handleCategoryChange} defaultValue="">
-                            <option value="" disabled>Select a category</option>
+            
+            <div className={`navbar ${isOpen ? "open" : ""}`}>
+                <ul className="nav-items">
+                    <p className="ciao2"><Link to="/">Home</Link></p>
+                    <p className='ciao2'>
+                        <select className="ciao2" onChange={handleCategoryChange} defaultValue="">
+                            <option value="" disabled>Categoria</option>
                             <option value="salato">Salato</option>  
                             <option value="dolce">Dolce</option>
                             <option value="bevande">Bevande</option>
                             <option value="souvenir">Souvenir</option>
                         </select>
-                    </li>
-                    <li><Link to="/login">Le nostre botteghe</Link></li>
-                    <li><Link to="/register">Contatti</Link></li>
+                    </p>
+                    <p><Link to="/login" >Le nostre botteghe</Link></p>
+                    <p><Link to="/register">Contatti</Link></p>
                     {venditore === 0 && (
-                        <li><Link to="/dashboard">Dashboard</Link></li>
+                        <p><Link to="/dashboard">Dashboard</Link></p>
                     )}
                 </ul>
             </div>

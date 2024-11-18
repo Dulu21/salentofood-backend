@@ -22,7 +22,7 @@ function App() {
     const [venditore, setVenditore] = useState(0); // Stato per venditore
 
     return (
-        <BrowserRouter>
+        <BrowserRouter calssname= "body">
             <Main username={username} setUsername={setUsername} venditore={venditore} setVenditore={setVenditore} />
             <Routes>
                 <Route path='/login' element={<Login />} />
