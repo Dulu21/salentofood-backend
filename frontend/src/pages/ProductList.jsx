@@ -30,7 +30,7 @@ const ProductList = () => {
         <div>
             {error && <p>{error}</p>}
             <h2>Prodotti in Categoria: {category}</h2>
-            <div className="product-list">
+            <div className={category !== "bevande" ? "product-list" : "bevande-card-img"}>
                 {products.map(product => (
                     <Link to={`/product/${product.id}`} key={product.id}> {/* Aggiungi un Link per navigare */}
                         <Product
