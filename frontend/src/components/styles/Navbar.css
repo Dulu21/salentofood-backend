@@ -6,15 +6,24 @@
     top: 0;
     left: 0;
     width: 100vw;
-    background: #2F7336;  /* fallback for old browsers */
-    background: -webkit-linear-gradient(to right, #AA3A38, #2F7336);  /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #AA3A38, #2F7336); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    background: #F5DEB3;
+    /* Tonalità sabbia chiara */
+    background: -webkit-linear-gradient(to right, #F5E6CA, #F0DAB5);
+    /* Gradient da crema a sabbia */
+    background: linear-gradient(to right, #F5E6CA, #F0DAB5);
+    color: #2F7336;
+    /* Testo in verde per mantenere un richiamo alla natura */
+    border-bottom: 2px solid #AA3A38;
+    /* Bordo sottile per un tocco di eleganza */
+
     display: flex;
     flex-direction: column;
     align-items: center;
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
     padding: 10px 0;
     z-index: 1000;
+
 }
 
 /* Layout principale della navbar */
@@ -36,20 +45,28 @@
     width: 100%;
     max-width: 1200px;
     background-color: transparent;
-    padding: 0; /* Rimuovi il padding */
-    margin: 0; /* Rimuovi il margine */
+    padding: 0;
+    /* Rimuovi il padding */
+    margin: 0;
+    /* Rimuovi il margine */
     transition: max-height 0.3s ease;
     overflow: hidden;
 }
 
 .hello {
-    color: black; /* Colore del testo */
+    color: black;
+    /* Colore del testo */
     font-family: 'Courier New', Courier, monospace;
-    font-size: 1.5rem; /* Dimensione del testo */
-    text-align: center; /* Allinea il testo al centro */
-    font-weight: normal; /* Peso normale del testo */
-    margin: 10px; /* Margine intorno alla scritta */
-    line-height: 1.5; /* Altezza della riga per una buona leggibilità */
+    font-size: 1.5rem;
+    /* Dimensione del testo */
+    text-align: center;
+    /* Allinea il testo al centro */
+    font-weight: normal;
+    /* Peso normale del testo */
+    margin: 10px;
+    /* Margine intorno alla scritta */
+    line-height: 1.5;
+    /* Altezza della riga per una buona leggibilità */
 }
 
 .logout-button {
@@ -62,7 +79,8 @@
     border-radius: 20px;
     cursor: pointer;
     margin-right: 15px;
-    font-weight: bold; /* Aggiungi questa proprietà per il grassetto */
+    font-weight: bold;
+    /* Aggiungi questa proprietà per il grassetto */
 }
 
 
@@ -81,39 +99,49 @@
 
 /* Sezione degli elementi della navbar */
 .nav-items {
-    list-style: none; /* Rimuovi il simbolo dei punti */
+    list-style: none;
+    /* Rimuovi il simbolo dei punti */
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px; /* Spaziatura tra bottoni */
-    padding: 0; /* Rimuovi padding interno */
-    margin: 0; /* Rimuovi margini esterni */
-}   
+    gap: 20px;
+    /* Spaziatura tra bottoni */
+    padding: 0;
+    /* Rimuovi padding interno */
+    margin: 0;
+    /* Rimuovi margini esterni */
+}
 
 /* Link e bottoni della navbar */
 .nav-items a {
-    background-color: transparent; /* Verde */
+    background-color: transparent;
+    /* Verde */
     color: black;
-    padding: 10px 15px; /* Mantieni il padding interno del bottone */
+    padding: 10px 15px;
+    /* Mantieni il padding interno del bottone */
     border-radius: 5px;
     font-family: 'Courier New', Courier, monospace;
     text-decoration: none;
     font-size: 1.5rem;
     text-align: center;
-    margin: 0; /* Rimuovi margine extra */
+    margin: 0;
+    /* Rimuovi margine extra */
     transition: background-color 0.3s ease;
 }
 
 
 .nav-items a:hover {
-    background-color: #a8ff78; /* Verde scuro */
+    background-color: #a8ff78;
+    /* Verde scuro */
 }
 
 /* Per assicurarsi che anche i li siano senza margini */
 .nav-items li {
-    padding: 0; /* Rimuovi padding interno */
-    margin: -1; /* Rimuovi margini esterni */
+    padding: 0;
+    /* Rimuovi padding interno */
+    margin: -1;
+    /* Rimuovi margini esterni */
 }
 
 /* Dropdown menu */
@@ -132,11 +160,14 @@
 .search-container {
     display: flex;
     align-items: center;
-    max-width: 500px; /* Larghezza massima della barra di ricerca */
+    max-width: 500px;
+    /* Larghezza massima della barra di ricerca */
     width: 100%;
-    margin: 0 auto; /* Centra la barra di ricerca */
+    margin: 0 auto;
+    /* Centra la barra di ricerca */
     border-radius: 25px;
-    background-color: #E3E6D8; /* Colore chiaro con sfumature di verde muschio */
+    background-color: #E3E6D8;
+    /* Colore chiaro con sfumature di verde muschio */
     padding: 5px 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -148,12 +179,13 @@
     font-size: 16px;
     border-radius: 25px;
     width: 100%;
-    background-color: transparent;
+    background-color: transparent;
 }
 
 /* Stile del placeholder nella ricerca */
 .search-container input[type="text"]::placeholder {
-    color: #8A9A5B; /* Verde muschio */
+    color: #8A9A5B;
+    /* Verde muschio */
     font-size: 16px;
 }
 
@@ -169,13 +201,15 @@
 }
 
 .search-button:hover {
-    background-color: transparent; /* Cambia colore quando il mouse è sopra */
-    color: black; /* Cambia il colore del testo */
+    background-color: transparent;
+    /* Cambia colore quando il mouse è sopra */
+    color: black;
+    /* Cambia il colore del testo */
 }
 
 .search-container input[type="text"]:focus {
     border: none;
-    outline: none;
+    outline: none;
 }
 
 .nav-items select option {
@@ -185,7 +219,7 @@
 
 .nav-items select:focus {
     outline: none;
-    
+
 }
 
 

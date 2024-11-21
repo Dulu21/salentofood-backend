@@ -6,7 +6,9 @@
     padding: 20px; /* Spaziatura interna */
     margin: auto; /* Centra la griglia */
     max-width: 1200px; /* Limita la larghezza massima della lista */
+    margin-top: 100px; /* Aggiungi spazio sopra per evitare la sovrapposizione */
 }
+
 
 .product-card {
     background-color: #fff; /* Colore di sfondo bianco */
@@ -24,10 +26,13 @@
 }
 
 .product-card img {
-    width: 100%; /* Immagini a larghezza piena */
-    height: 150px; /* Altezza fissa per le immagini */
-    object-fit: cover; /* Mantiene le proporzioni dell'immagine */
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Mantiene la proporzione 4:3 */
+    object-fit: cover;
+    border-radius: 8px;
 }
+
+
 
 .product-card h3 {
     font-size: 18px; /* Dimensione del titolo */

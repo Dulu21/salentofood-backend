@@ -1,10 +1,9 @@
 /* Home.css */
 
 .home-header {
-    
-    padding: 60px 20px;
     color: white; /* Colore del testo per contrastare con lo sfondo */
     text-align: center;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 .home-header h1 {

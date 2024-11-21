@@ -9,6 +9,7 @@ import Dashboard from './pages/administration/Dashboard';
 import ManageProducts from './pages/administration/ManageProducts';
 import ManageOrders from './pages/administration/ManageOrders';
 import ManageUsers from './pages/administration/ManageUsers';
+import Footer from './components/Footer';
 import Cart from './pages/Cart';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 
@@ -36,6 +37,7 @@ function App() {
                 <Route path='/manage-orders' element={<PrivateRoute><ManageOrders /></PrivateRoute>} />
                 <Route path='/manage-users' element={<PrivateRoute><ManageUsers /></PrivateRoute>} />
             </Routes>
+            <Footer />
         </BrowserRouter>
     );
 }

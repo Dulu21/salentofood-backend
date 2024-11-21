@@ -63,7 +63,7 @@ function Navbar({ username, onLogout, venditore = 0 }) {
                         </select>
                     </p>
                     <p><Link to="/login" >Le nostre botteghe</Link></p>
-                    <p><Link to="/register">Contatti</Link></p>
+                    <p><a href="#footer">Contatti</a></p>
                     {venditore === 0 && (
                         <p><Link to="/dashboard">Dashboard</Link></p>
                     )}

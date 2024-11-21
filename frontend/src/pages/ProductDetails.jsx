@@ -26,13 +26,13 @@ const ProductDetails = () => {
             productID: product.id, // Usa productID come nella tua API
             quantity: quantity // Includi la quantità
         })
-        .then(res => {
-            console.log(res.data.message);
-            alert("Prodotto aggiunto al carrello");
-        })
-        .catch(err => {
-            console.error('Error adding product to cart:', err);
-        });
+            .then(res => {
+                console.log(res.data.message);
+                alert("Prodotto aggiunto al carrello");
+            })
+            .catch(err => {
+                console.error('Error adding product to cart:', err);
+            });
     };
 
     if (!product) {
@@ -44,19 +44,20 @@ const ProductDetails = () => {
     return (
         <div className="product-details">
             {error && <p>{error}</p>}
-            <h1>{product.name}</h1>
+
             <div className="product-image">
                 <img src={imageUrl} alt={product.name} /> {/* Mostra l'immagine */}
             </div>
             <div className="product-info">
+                <h1>{product.name}</h1>
                 <p>{product.description}</p>
                 <p>Prezzo: €{product.price.toFixed(2)}</p>
 
                 {/* Selezione della quantità */}
                 <label htmlFor="quantity">Quantità:</label>
-                <select 
-                    id="quantity" 
-                    value={quantity} 
+                <select
+                    id="quantity"
+                    value={quantity}
                     onChange={(e) => setQuantity(Number(e.target.value))} // Aggiorna lo stato della quantità
                 >
                     {[...Array(15).keys()].map(i => (

@@ -12,12 +12,15 @@
     margin-bottom: 30px;
 }
 
-/* Griglia delle categorie */
 .categorie-grid {
-    display: flex; /* Utilizza flexbox */
-    flex-direction: column; /* Dispone le card in colonna */
-    align-items: center; /* Allinea gli elementi al centro */
-    gap: 20px; /* Spazio tra le card */
+    display: grid; /* Utilizza CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 colonne di uguale larghezza */
+    grid-template-rows: repeat(2, auto); /* 2 righe con altezza automatica */
+    grid-column-gap: 0px; /* Spazio orizzontale tra le colonne */
+    grid-row-gap: 20px; /* Spazio verticale tra le righe */
+    justify-items: center; /* Centra le immagini orizzontalmente */
+    align-items: center; /* Centra le immagini verticalmente */
+    margin: 20px; /* Margine attorno alla griglia */
 }
 
 /* Stile per ogni card di categoria */
@@ -45,7 +48,7 @@
 /* Stile per l'immagine della categoria */
 .categoria-card img {
     width: 100%;
-    height: 200px; /* Altezza uniforme */
+    height: 320px; /* Altezza uniforme */
     object-fit: cover; /* Mantiene le proporzioni e taglia l'eccesso */
     border-bottom: 2px solid #2E8B57; /* Bordo sotto l'immagine */
 }
