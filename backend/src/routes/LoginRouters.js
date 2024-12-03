@@ -34,7 +34,7 @@ router.get('/protected-data', verifyToken, async (req, res) => {
             console.log('User', dataUser);
             return res.status(404).json({ error: 'User not found' });
         }
-        res.json({ name: dataUser.nome, venditore: dataUser.venditore}); // Restituisci solo il nome
+        res.json({ name: dataUser.nome, venditore: dataUser.venditore}); 
     } catch (err) {
         return res.status(500).json({ error: 'Database error' });
     }
@@ -64,7 +64,7 @@ router.post('/login', async (req, res) => {
 
         // Genera il token JWT
         const token = jwt.sign(
-            { id: user.id, email: user.email }, // Payload (informazioni)
+            { id: user.id, email: user.email }, // Payload 
             JWT_SECRET, // Chiave segreta per firmare il token
             { expiresIn: '1h' } // Durata del token
         );

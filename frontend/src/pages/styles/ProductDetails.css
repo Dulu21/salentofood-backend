@@ -145,7 +145,7 @@ body::before {
 }
 
 .add-to-cart-button {
-    background: linear-gradient(to right, #457b9d, #2a9d8f); /* Colori che si abbinano alla tua navbar */
+    background: linear-gradient(to right, #457b9d, #2a9d8f);
     color: white; /* Testo bianco */
     border: none; /* Rimuove il bordo */
     border-radius: 5px; /* Angoli arrotondati */

@@ -20,7 +20,7 @@ export default function Login() {
       [name]: value
     }));
 
-    // Reset valid and error states when the user types
+
     if (valid || error) {
       setValid(false);
       setError("");
@@ -49,7 +49,7 @@ export default function Login() {
           navigate('/'); // Redireziona alla Home
         } else {
           const errorMessage = await response.text(); // Ottieni il messaggio di errore dal server
-          setError(errorMessage || 'Login failed. Please check your credentials.'); // Imposta l'errore
+          setError(errorMessage || 'Login failed. Please check your credentials.'); 
         }
       } catch (error) {
         setError('Server error. Please try again later.'); // Messaggio di errore server
@@ -65,7 +65,7 @@ export default function Login() {
             <h3>Login successful!</h3>
           </div>
         )}
-        {error && <div className="error-message">{error}</div>} {/* Mostra il messaggio di errore */}
+        {error && <div className="error-message">{error}</div>} {}
 
         <input
           className="form-field"

@@ -15,7 +15,7 @@ export default function ManageOrders() {
 
       if (response.ok) {
         const data = await response.json();
-        setOrders(data); // Popola lo stato con la lista degli ordini
+        setOrders(data); 
       } else {
         console.error('Failed to fetch orders');
       }

@@ -6,7 +6,8 @@
     padding: 20px; /* Spaziatura interna */
     margin: auto; /* Centra la griglia */
     max-width: 1200px; /* Limita la larghezza massima della lista */
-    margin-top: 100px; /* Aggiungi spazio sopra per evitare la sovrapposizione */
+    margin-top: 90px; /* spazio sopra per evitare la sovrapposizione */
+    margin-bottom: 200px;
 }
 
 

@@ -72,7 +72,7 @@ function Main({ username, setUsername, venditore, setVenditore }) {
                     const result = await response.json();
                     console.log("Risultato API:", result); // Stampa la risposta
                     setUsername(result.name);
-                    setVenditore(result.venditore); // Imposta il valore di venditore qui
+                    setVenditore(result.venditore);
                 }
                  else {
                     handleLogout();
@@ -83,11 +83,11 @@ function Main({ username, setUsername, venditore, setVenditore }) {
         };
 
         fetchData();
-    }, [navigate, setUsername, setVenditore]); // Assicurati di includere setVenditore qui
+    }, [navigate, setUsername, setVenditore]); 
 
     return (
         <>
-            <NavBar username={username} onLogout={handleLogout} venditore={venditore} /> {/* Passa venditore qui */}
+            <NavBar username={username} onLogout={handleLogout} venditore={venditore} /> {}
         </>
     );
 }

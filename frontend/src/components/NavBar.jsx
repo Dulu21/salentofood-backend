@@ -16,60 +16,64 @@ function Navbar({ username, onLogout, venditore = 0 }) {
 
     return (
         <header className="header-navbar-container">
-            <div className="Navbar">
-                <span className="nav-logo">SalentoFood</span>
-                <div className="search-container">
-                    <input type="text" placeholder="Cerca prodotto" />
-                    <button className="search-button">
-                        <img src={searchIcon} alt="Search" />
-                    </button>
-                </div>
-                <div>
-                    {username ? (
-                        <>
-                            <span className='hello'>Benvenuto, {username}</span>
-                            <button className="logout-button" onClick={onLogout} >Logout</button>
-                        </>
-                    ) : (
-                        <>
-                            <Link to="/register">
-                                <button>Registrati</button>
-                            </Link>
-                            <Link to="/login">
-                                <button>Login</button>
-                            </Link>
-                        </>
-                    )}
-                    <Link to="/cart" className="cart-icon">🛒</Link>
-                </div>
-                <div
-                    className={`nav-toggle ${isOpen ? "open" : ""}`}
-                    onClick={() => setIsOpen(!isOpen)}
-                >
-                    <div className="bar"></div>
-                </div>
-            </div>
-            
-            <div className={`navbar ${isOpen ? "open" : ""}`}>
-                <ul className="nav-items">
-                    <p className="ciao2"><Link to="/">Home</Link></p>
-                    <p className='ciao2'>
-                        <select className="ciao2" onChange={handleCategoryChange} defaultValue="">
-                            <option value="" disabled>Categoria</option>
-                            <option value="salato">Salato</option>  
-                            <option value="dolce">Dolce</option>
-                            <option value="bevande">Bevande</option>
-                            <option value="souvenir">Souvenir</option>
-                        </select>
-                    </p>
-                    <p><Link to="/login" >Le nostre botteghe</Link></p>
-                    <p><a href="#footer">Contatti</a></p>
-                    {venditore === 0 && (
-                        <p><Link to="/dashboard">Dashboard</Link></p>
-                    )}
-                </ul>
-            </div>
-        </header>
+    <div className="Navbar">
+        <img 
+            src="https://res.cloudinary.com/dkzsiptl4/image/upload/ehu5r2kwg2mdeqqnut2d" 
+            alt="SalentoFood Logo" 
+            className="nav-logo" 
+        />
+        <div className="search-container">
+            <input type="text" placeholder="Cerca prodotto" />
+            <button className="search-button">
+                <img src={searchIcon} alt="Search" />
+            </button>
+        </div>
+        <div>
+            {username ? (
+                <>
+                    <span className='hello'>Benvenuto {username}</span>
+                    <button className="logout-button" onClick={onLogout} >Logout</button>
+                </>
+            ) : (
+                <>
+                    <Link to="/register">
+                        <button>Registrati</button>
+                    </Link>
+                    <Link to="/login">
+                        <button>Login</button>
+                    </Link>
+                </>
+            )}
+            <Link to="/cart" className="cart-icon">🛒</Link>
+        </div>
+        <div
+            className={`nav-toggle ${isOpen ? "open" : ""}`}
+            onClick={() => setIsOpen(!isOpen)}
+        >
+            <div className="bar"></div>
+        </div>
+    </div>
+    
+    <div className={`navbar ${isOpen ? "open" : ""}`}>
+        <ul className="nav-items">
+            <p className="ciao2"><Link to="/">Home</Link></p>
+            <p className='ciao2'>
+                <select className="ciao2" onChange={handleCategoryChange} defaultValue="">
+                    <option value="" disabled>Categoria</option>
+                    <option value="salato">Salato</option>  
+                    <option value="dolce">Dolce</option>
+                    <option value="bevande">Bevande</option>
+                    <option value="souvenir">Souvenir</option>
+                </select>
+            </p>
+            <p><a href="#footer">Contatti</a></p>
+            {venditore === 0 && (
+                <p><Link to="/dashboard">Dashboard</Link></p>
+            )}
+        </ul>
+    </div>
+</header>
+
     );
 }
 

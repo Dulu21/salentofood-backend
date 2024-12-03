@@ -41,13 +41,13 @@
     color: black;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid #ddd; /* Per separare visivamente ogni utente */
+    border-bottom: 1px solid #ddd; 
 }
 
 
 .user-info {
-  color: black; /* Sostituisci con il colore che preferisci */
-  font-weight: bold; /* Facoltativo, rende il testo più evidente */
+  color: black; 
+  font-weight: bold; 
 }
 
 .delete-button {

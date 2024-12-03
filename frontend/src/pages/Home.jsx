@@ -12,8 +12,7 @@ function Home() {
       </div>
       <Categories />
       <div className="featured-products">
-        <h2>Prodotti in evidenza</h2>
-        {/* Qui puoi aggiungere una componente per visualizzare i prodotti in evidenza */}
+
       </div>
       <NewsLetter />
     </>

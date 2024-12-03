@@ -49,7 +49,7 @@
     margin-top: 20px;
 }
 
-/* Rende il footer più visibile su dispositivi mobili */
+
 @media (max-width: 768px) {
     .footer {
         padding: 20px;

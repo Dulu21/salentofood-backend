@@ -22,14 +22,14 @@ class Product {
         };
 
         if (category in categoryMap) {
-            query += ' WHERE categoria_id = ?'; // Aggiungi la condizione per filtrare i prodotti
+            query += ' WHERE categoria_id = ?'; //condizione per filtrare i prodotti
 
-            const categoryId = categoryMap[category]; // Ottieni l'ID della categoria
+            const categoryId = categoryMap[category];
             console.log("Categoria: ", categoryId);
             return new Promise((resolve, reject) => {
-                dbManager.query(query, [categoryId], (err, results) => { // Usa categoryId
+                dbManager.query(query, [categoryId], (err, results) => { 
                     if (err) {
-                        return reject(err); // Rifiuta la promessa in caso di errore
+                        return reject(err); // Rifiuta la promise in caso di errore
                     }
                     const products = results.map(product => new Product(
                         product.id,
@@ -40,12 +40,12 @@ class Product {
                         product.immagine_url,
                         product.categoria_id
                     ));
-                    resolve(products); // Risolvi la promessa con i prodotti
+                    resolve(products); 
                 });
             });
         } else {
 
-            return Promise.resolve([]); // Restituisci un array vuoto se non c'è categoria
+            return Promise.resolve([]); // Restituisce un array vuoto se non c'è categoria
         }
     }
 
@@ -79,7 +79,6 @@ class Product {
     }
 
     //inserisce un nuovo prodotto tramite backend
-    // Modifica il metodo insertProduct
 insertProduct(productName, productDescription, productPrice, quantity, category, imageId) {
     const query = 'INSERT INTO prodotto (nome, descrizione, prezzo, quantita, categoria_id, immagine_url) VALUES (?, ?, ?, ?, ?, ?)';
     return new Promise((resolve, reject) => {

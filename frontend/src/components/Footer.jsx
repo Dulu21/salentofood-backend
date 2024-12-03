@@ -8,7 +8,7 @@ const Footer = () => {
                 <ul>
                     <li><a href="#">Email: info@gmail.com</a></li>
                     <li><a href="#">Telefono: +39 123456789</a></li>
-                    <li><a href="#">Posizione: Matino via Roma</a></li>
+                    <li><a href="#">Posizione: Matino, via Roma</a></li>
                 </ul>
             </div>
             <div className="footer-bottom">

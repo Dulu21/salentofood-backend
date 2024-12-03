@@ -39,7 +39,7 @@ router.put('/users/:id', async (req, res) => {
     }
 });
 
-/* Get user by ID (in questo caso userId potrebbe essere passato come parametro) */
+
 router.get('/users/:id', async (req, res) => {
     const userId = req.params.id; // Prendi l'id dell'utente dalla richiesta
     try {
@@ -48,7 +48,7 @@ router.get('/users/:id', async (req, res) => {
         if (!userData) {
             return res.status(404).json({ message: 'Utente non trovato' });
         }
-        res.status(200).json(userData); // Restituisci i dati dell'utente come JSON
+        res.status(200).json(userData); // Restituisce i dati dell'utente come JSON
     } catch (err) {
         console.error('Errore nella visualizzazione dell\'utente', err);
         res.status(500).json({ message: 'Errore durante il recupero dell\'utente' });

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from 'axios';
-import { useParams } from 'react-router-dom'; // Importa useParams
+import { useParams } from 'react-router-dom'; 
 import Product from "../components/Products";
 import './styles/ProductList.css';
 import Link from "../components/Link";
@@ -11,7 +11,7 @@ const ProductList = () => {
     const [error, setError] = useState(null);
 
     const fetchProducts = () => {
-        axios.get(`http://localhost:5000/api/getProducts?category=${category}`) // Passa la categoria come query string
+        axios.get(`http://localhost:5000/api/getProducts?category=${category}`) 
             .then(res => {
                 console.log('Dati ricevuti:', res.data); // Stampa i dati ricevuti
                 setProducts(res.data); // Aggiorna lo stato con i dati ricevuti
@@ -29,7 +29,6 @@ const ProductList = () => {
     return (
         <div>
             {error && <p>{error}</p>}
-            <h2>Prodotti in Categoria: {category}</h2>
             <div className={category !== "bevande" ? "product-list" : "bevande-card-img"}>
                 {products.map(product => (
                     <Link to={`/product/${product.id}`} key={product.id}> {/* Aggiungi un Link per navigare */}

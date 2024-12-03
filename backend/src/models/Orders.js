@@ -7,7 +7,7 @@ class Orders {
         this.userId = userId;
         this.addressId = addressId;
         this.totalPrice = totalPrice;
-        this.status = status; //order status
+        this.status = status; 
         this.date = date;
     }
 

@@ -12,11 +12,10 @@ const categories = [
 function Categories() {
     return (
         <div className="categorie-container">
-            <h1>Categorie</h1>
             
             <div className="categorie-grid">
                 {categories.map(category => (
-                    <Link key={category.id} to={`/products/${category.name.toLowerCase()}`} className="categoria-card"> {/* Modifica il percorso */}
+                    <Link key={category.id} to={`/products/${category.name.toLowerCase()}`} className="categoria-card"> {}
                         <img src={category.img} alt={category.name} />
                         <h3>{category.name}</h3>
                     </Link>

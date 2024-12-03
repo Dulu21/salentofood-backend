@@ -10,11 +10,12 @@ class Cart {
     }
     getCart(userId) {
         const query = `
-            SELECT carrello_prodotti.*, prodotto.prezzo 
-            FROM carrello_prodotti 
-            INNER JOIN carrelli ON carrello_prodotti.carrello_id = carrelli.id 
-            INNER JOIN prodotto ON carrello_prodotti.prodotto_id = prodotto.id 
-            WHERE carrelli.utente_id = ?`;
+            SELECT carrello_prodotti.*, prodotto.nome, prodotto.prezzo 
+    FROM carrello_prodotti 
+    INNER JOIN carrelli ON carrello_prodotti.carrello_id = carrelli.id 
+    INNER JOIN prodotto ON carrello_prodotti.prodotto_id = prodotto.id 
+    WHERE carrelli.utente_id = ?
+        `;
 
         return new Promise((resolve, reject) => {
             dbManager.query(query, [userId], (err, result) => {
@@ -91,7 +92,7 @@ class Cart {
     updateQuantity(cartId, productId, quantity) {
         // La query per aggiornare la quantità del prodotto nel carrello specifico
         const query = 'UPDATE carrello_prodotti SET quantita = ? WHERE carrello_id = ? AND prodotto_id = ?';
-    
+
         return new Promise((resolve, reject) => {
             // Passa la quantità, l'ID del carrello e l'ID del prodotto
             dbManager.query(query, [quantity, cartId, productId], (err, result) => {
@@ -106,7 +107,7 @@ class Cart {
             });
         });
     }
-    
+
 
 }
 

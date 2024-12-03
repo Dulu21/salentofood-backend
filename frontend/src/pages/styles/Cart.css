@@ -57,22 +57,22 @@ input[type="number"]:focus {
 
 /* Pulsante Rimuovi */
 button {
-    background: linear-gradient(to right, #e63946, #f1faee); /* Colori che si abbinano al tema */
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 15px;
-    cursor: pointer;
-    font-size: 16px;
-    text-transform: uppercase;
-    font-weight: bold;
-    transition: all 0.3s ease;
+    background: linear-gradient(to right, #457b9d, #2a9d8f); /* Colori che si abbinano alla tua navbar */
+    color: white; /* Testo bianco */
+    border: none; /* Rimuove il bordo */
+    border-radius: 5px; /* Angoli arrotondati */
+    padding: 12px 20px; /* Spaziatura interna */
+    font-size: 16px; /* Dimensione del testo */
+    cursor: pointer; /* Cambia il cursore quando sopra il bottone */
+    text-transform: uppercase; /* Testo in maiuscolo */
+    font-weight: bold; /* Testo in grassetto */
+    transition: all 0.3s ease; /* Transizione per effetti */
 }
 
 button:hover {
-    background: linear-gradient(to right, #f1faee, #e63946);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right, #2a9d8f, #457b9d); /* Inverti il gradiente al passaggio del mouse */
+    transform: translateY(-3px); /* Leggero sollevamento al passaggio del mouse */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Ombra per effetto hover */
 }
 
 button:focus {

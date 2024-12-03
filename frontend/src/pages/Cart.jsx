@@ -1,7 +1,7 @@
 /*Carrello*/
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import './styles/Cart.css'; // Stile per la pagina del carrello
+import './styles/Cart.css';
 
 function Cart() {
     const [cartItems, setCartItems] = useState([]);
@@ -76,13 +76,13 @@ function Cart() {
                     <tbody>
                         {cartItems.map(item => (
                             <tr key={item.productId}>
-                                <td>{item.nome_prodotto}</td>
+                                <td>{item.nome}</td>
                                 <td>€{item.prezzo.toFixed(2)}</td>
                                 <td>
                                     <input
                                         type="number"
                                         min="1"
-                                        max="15"
+                                        max="30"
                                         value={item.quantita}
                                         onChange={(e) => updateQuantity(item.carrello_id, item.prodotto_id, Number(e.target.value))}
                                     />

@@ -20,11 +20,11 @@ router.post('/products', async (req, res) => {
 
 router.get('/getProducts', (req, res) => {
     const category = req.query.category; // Ottieni la categoria dalla query string
-    console.log('Categoria richiesta:', category); // Log della categoria
+    console.log('Categoria richiesta:', category); 
     const product = new Product();
     product.getProducts(category)
         .then(products => {
-            console.log('Prodotti trovati:', products); // Log dei prodotti trovati
+            console.log('Prodotti trovati:', products); 
             res.json(products);
         })
         .catch(error => {

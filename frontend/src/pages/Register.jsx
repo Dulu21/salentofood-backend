@@ -1,6 +1,6 @@
 import "./styles/RegisterForm.css";
 import React, { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom"; // Importa Link
+import { useNavigate, Link } from "react-router-dom"; 
 
 export default function Register() {
   const [values, setValues] = useState({
@@ -12,7 +12,7 @@ export default function Register() {
   });
 
   useEffect(() => {
-    // Reset form on mount
+    
     setValues({
       firstName: "",
       lastName: "",

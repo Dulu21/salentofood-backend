@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useParams } from "react-router-dom"; // Ottieni l'ID del prodotto dall'URL
-import './styles/ProductDetails.css'; // Crea uno stile per questa pagina
+import { useParams } from "react-router-dom"; 
+import './styles/ProductDetails.css'; 
 
 const ProductDetails = () => {
-    const { productId } = useParams(); // Ottieni l'ID dall'URL
+    const { productId } = useParams(); 
     const [product, setProduct] = useState(null);
     const [error, setError] = useState(null);
-    const [quantity, setQuantity] = useState(1); // Stato per la quantità selezionata
-
+    const [quantity, setQuantity] = useState(1);
     useEffect(() => {
-        axios.get(`http://localhost:5000/api/getProductDetails?id=${productId}`) // Passa l'ID come query string
+        axios.get(`http://localhost:5000/api/getProductDetails?id=${productId}`) 
             .then(res => {
                 setProduct(res.data);
             })
@@ -22,13 +21,14 @@ const ProductDetails = () => {
 
     const addToCart = () => {
         axios.post('http://localhost:5000/api/cart', {
-            userId: 1, // ID dell'utente (puoi gestirlo tramite autenticazione)
-            productID: product.id, // Usa productID come nella tua API
-            quantity: quantity // Includi la quantità
+            userId: 1, // ID dell'utente 
+            product: product.name,
+            productID: product.id, 
+            quantity: quantity 
         })
             .then(res => {
                 console.log(res.data.message);
-                alert("Prodotto aggiunto al carrello");
+                
             })
             .catch(err => {
                 console.error('Error adding product to cart:', err);
@@ -61,7 +61,7 @@ const ProductDetails = () => {
                     onChange={(e) => setQuantity(Number(e.target.value))} // Aggiorna lo stato della quantità
                 >
                     {[...Array(15).keys()].map(i => (
-                        <option key={i + 1} value={i + 1}>{i + 1}</option> // Opzioni da 1 a 15
+                        <option key={i + 1} value={i + 1}>{i + 1}</option> 
                     ))}
                 </select>
 

@@ -7,7 +7,7 @@ const Cart = require('../models/Cart');
 router.get('/cart', async (req, res) => {
     console.log('Metodo get carrello');
     try {
-        const userId = req.query.userId; // Assicurati di inviare userId come query parameter
+        const userId = req.query.userId; 
         const cartItem = new Cart();
         const cartData = await cartItem.getCart(userId);
         res.status(200).json(cartData);

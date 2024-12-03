@@ -42,7 +42,7 @@ function NewProductForm() {
   // Funzione per inviare il form
   const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log('Form data:', formValues); // Aggiungi questo per vedere i dati prima dell'invio
+    console.log('Form data:', formValues); 
   
     const formData = new FormData();
     formData.append('image', formValues.image);
@@ -57,13 +57,13 @@ function NewProductForm() {
         method: 'POST',
         body: formData,
       });
-      console.log('Risposta dal server:', response); // Log della risposta
+      console.log('Risposta dal server:', response);
   
       const data = await response.json();
       console.log('Risultato upload:', data);
   
       if (response.ok) {
-        // Prendi l'ID dell'immagine (public_id) da Cloudinary
+        // Prende l'ID dell'immagine (public_id) da Cloudinary
         const imageId = data.imageId; // Utilizza il campo imageId dal risultato dell'upload
   
         const productData = {
@@ -138,7 +138,7 @@ function NewProductForm() {
         ))}
       </select>
 
-      {/* Aggiungi il campo per caricare l'immagine */}
+      {/*campo per caricare l'immagine */}
       <input
         type="file"
         name="image"

@@ -29,6 +29,7 @@
 /* Layout principale della navbar */
 .Navbar {
     width: 90%;
+    height: 50px;
     max-width: 1200px;
     display: flex;
     justify-content: space-between;
@@ -69,18 +70,27 @@
     /* Altezza della riga per una buona leggibilità */
 }
 
+.register {
+    margin-right: 10px;
+}
+
 .logout-button {
-    padding: 8px 16px;
-    font-size: 16px;
-    font-family: 'Courier New', Courier, monospace;
-    background-color: #AA3A38;
-    color: black;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    margin-right: 15px;
-    font-weight: bold;
-    /* Aggiungi questa proprietà per il grassetto */
+    background: linear-gradient(to right, #457b9d, #2a9d8f); /* Colori che si abbinano alla tua navbar */
+    color: white; /* Testo bianco */
+    border: none; /* Rimuove il bordo */
+    border-radius: 5px; /* Angoli arrotondati */
+    padding: 12px 20px; /* Spaziatura interna */
+    font-size: 16px; /* Dimensione del testo */
+    cursor: pointer; /* Cambia il cursore quando sopra il bottone */
+    text-transform: uppercase; /* Testo in maiuscolo */
+    font-weight: bold; /* Testo in grassetto */
+    transition: all 0.3s ease; /* Transizione per effetti */
+}
+
+.logout-button:hover {
+    background: linear-gradient(to right, #2a9d8f, #457b9d); /* Inverti il gradiente al passaggio del mouse */
+    transform: translateY(-3px); /* Leggero sollevamento al passaggio del mouse */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Ombra per effetto hover */
 }
 
 
@@ -91,10 +101,12 @@
 
 /* Bottone del logo */
 .nav-logo {
-    font-size: 1.5rem;
+    font-size: 30px;
     font-weight: bold;
-    color: #ffffff;
+    color: black;
     cursor: pointer;
+    margin-top: 50px;
+    margin-left: -130px;
 }
 
 /* Sezione degli elementi della navbar */
@@ -130,9 +142,15 @@
     transition: background-color 0.3s ease;
 }
 
+.nav-logo {
+    height: 200px; /* Imposta l'altezza del logo */
+    width: 200px; /* Mantieni le proporzioni originali */
+    padding: 0 10px; /* Spazio per non far toccare il bordo */
+    cursor: pointer; /* Aggiungi il puntatore per far capire che è cliccabile */
+}
 
 .nav-items a:hover {
-    background-color: #a8ff78;
+    background-color: beige;
     /* Verde scuro */
 }
 
@@ -190,21 +208,20 @@
 }
 
 .search-button {
-    background-color: transparent;
-    color: #2f81f7;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
+    background: linear-gradient(to right, #457b9d, #2a9d8f); /* Colori che si abbinano alla tua navbar */
+    border: none; /* Rimuove il bordo */
+    border-radius: 5px; /* Angoli arrotondati */
+    padding: 6px 10px; /* Spaziatura interna */
+    cursor: pointer; /* Cambia il cursore quando sopra il bottone */
+    text-transform: uppercase; /* Testo in maiuscolo */
+    font-weight: bold; /* Testo in grassetto */
+    transition: all 0.3s ease; /* Transizione per effetti */
 }
 
 .search-button:hover {
-    background-color: transparent;
-    /* Cambia colore quando il mouse è sopra */
-    color: black;
-    /* Cambia il colore del testo */
+    background: linear-gradient(to right, #2a9d8f, #457b9d); /* Inverti il gradiente al passaggio del mouse */
+    transform: translateY(-3px); /* Leggero sollevamento al passaggio del mouse */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Ombra per effetto hover */
 }
 
 .search-container input[type="text"]:focus {
@@ -226,9 +243,8 @@
 
 /* Icona del carrello */
 .cart-icon {
-    font-size: 1.5rem;
-    color: white;
-    text-decoration: none;
+    font-size: 2.5rem;
+    margin-left: 20px;
 }
 
 /* Layout responsivo */
